@@ -2,11 +2,8 @@ name: Objavi na Threads
 
 on:
   schedule:
-    # Sarajevo je zimi UTC+1: 10h, 12h, 15h i 20h
-    - cron: "2 9 * * *"
-    - cron: "2 11 * * *"
-    - cron: "2 14 * * *"
-    - cron: "2 19 * * *"
+    # svakih 15 min; skripta sama zna sta je na redu (GitHub zna kasniti satima na punim satima)
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
