@@ -17,7 +17,9 @@ TZ = ZoneInfo("Europe/Sarajevo")
 REPO = os.environ.get("GITHUB_REPOSITORY", "Mume001/gloria-objave")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 SLIKE_URL = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/slike/"
-KASNJENJE = timedelta(hours=3)  # stariju propustenu objavu ne salji
+KASNJENJE = timedelta(hours=12)  # starije od ovoga se ne salje
+# Ako GitHub zakasni, po profilu se salje samo najnovija dospjela objava, starije se preskacu,
+# da ne izadje vise objava odjednom.
 
 
 def poziv(metoda, put, parametri):
@@ -61,19 +63,27 @@ def main():
         gotovo = {}
     sad = datetime.now(TZ)
     greske = 0
+    dospjelo = {}
     for o in plan:
         if o["id"] in gotovo:
             continue
         kada = datetime.fromisoformat(o["kada"]).replace(tzinfo=TZ)
         if kada > sad:
             continue
+        dospjelo.setdefault(o["profil"], []).append((kada, o))
+    for profil, lista in dospjelo.items():
+        lista.sort(key=lambda x: x[0])
+        *stare, (kada, o) = lista
+        for _, s_ in stare:
+            gotovo[s_["id"]] = {"status": "propusteno", "vrijeme": sad.isoformat(timespec="minutes")}
+            print(f"PROPUSTENO {s_['id']} (stigla novija)")
         if sad - kada > KASNJENJE:
             gotovo[o["id"]] = {"status": "propusteno", "vrijeme": sad.isoformat(timespec="minutes")}
-            print(f"PROPUSTENO {o['id']}")
+            print(f"PROPUSTENO {o['id']} (prestaro)")
             continue
-        token = os.environ.get(f"THREADS_TOKEN_{o['profil']}", "").strip()
+        token = os.environ.get(f"THREADS_TOKEN_{profil}", "").strip()
         if not token:
-            print(f"NEMA TOKENA za {o['profil']}, preskacem {o['id']}")
+            print(f"NEMA TOKENA za {profil}, preskacem {o['id']}")
             continue
         try:
             korisnik, post_id = objavi(token, o)
