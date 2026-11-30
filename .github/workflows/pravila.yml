@@ -1,0 +1,17 @@
+name: Postavi Meta pravila
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pravila:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Postavi pravila
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python pravila.py

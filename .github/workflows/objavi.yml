@@ -25,6 +25,7 @@ jobs:
         env:
           THREADS_TOKEN_BA: ${{ secrets.THREADS_TOKEN_BA }}
           THREADS_TOKEN_RS: ${{ secrets.THREADS_TOKEN_RS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python objavi.py
       - name: Zapamti objavljeno
         if: always()

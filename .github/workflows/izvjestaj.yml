@@ -1,0 +1,33 @@
+name: Izvjestaj reklama
+
+on:
+  schedule:
+    # 08:40 i 19:40 Sarajevo (zima, UTC+1), prije provjera u 09:01 i 20:04
+    - cron: "40 7,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: objavi
+  cancel-in-progress: false
+
+jobs:
+  izvjestaj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Napravi izvjestaj
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python izvjestaj.py
+      - name: Sacuvaj
+        run: |
+          git config user.name "gloria-bot"
+          git config user.email "gloria-bot@users.noreply.github.com"
+          git add izvjestaji || true
+          git diff --cached --quiet || (git commit -m "Izvjestaj $(date -u +%F_%H%M)" && git pull --rebase && git push)

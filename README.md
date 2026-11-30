@@ -8,3 +8,9 @@ Automatski objavljuje Gloria Parfemi objave na Threads profile gloriaparfemiba i
 - Tokeni su u Settings > Secrets and variables > Actions: `THREADS_TOKEN_BA` i `THREADS_TOKEN_RS`.
 
 Objave idu u 10, 12, 15 i 20 sati. GitHub zna kasniti 5 do 15 minuta.
+
+## Dodano 30.11.2026
+- objavi.py sada objavljuje i FB i IG: u plan.json objava sa "kanal": "fb" ili "ig" (zadano threads). Treba secret META_TOKEN.
+- izvjestaj.py + workflow "Izvjestaj reklama" (08:40 i 19:40): potrosnja i razgovori po grupi u izvjestaji/zadnji.md.
+- pravila.py + workflow "Postavi Meta pravila" (rucno, jednom): automatsko gasenje losih grupa.
+- Secret META_TOKEN: dugi korisnicki Meta token (pages_manage_posts, pages_read_engagement, instagram_basic, instagram_content_publish, ads_read, ads_management). Vrijednost nikad u repo.
