@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-GRAPH = "https://graph.facebook.com"
+GRAPH = "https://graph.facebook.com/v27.0"
 RACUNI = {"BiH": "29846225768329291", "RS": "1206117701900699"}
 RAZGOVOR = "onsite_conversion.messaging_conversation_started_7d"
 TZ = ZoneInfo("Europe/Sarajevo")

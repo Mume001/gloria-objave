@@ -12,7 +12,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-GRAPH = "https://graph.facebook.com"
+GRAPH = "https://graph.facebook.com/v27.0"
 KAMPANJE = {
     "29846225768329291": "120251447809540035",  # BiH - ABO Test - Dnevni
     "1206117701900699": "120253109501410374",   # RS - ABO Test - Dnevni

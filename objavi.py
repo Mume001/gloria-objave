@@ -15,7 +15,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 API = "https://graph.threads.net/v1.0"
-GRAPH = "https://graph.facebook.com"
+GRAPH = "https://graph.facebook.com/v27.0"
 STRANICE = {"BA": "1199521696576115", "RS": "1204671499394140"}
 TZ = ZoneInfo("Europe/Sarajevo")
 REPO = os.environ.get("GITHUB_REPOSITORY", "Mume001/gloria-objave")
