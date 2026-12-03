@@ -7,15 +7,12 @@ jobs:
   provjeri:
     runs-on: ubuntu-latest
     steps:
-      - name: Ko je na kojem tokenu
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ko je na kojem tokenu i koliko dana je ostalo
         env:
-          BA: ${{ secrets.THREADS_TOKEN_BA }}
-          RS: ${{ secrets.THREADS_TOKEN_RS }}
-        run: |
-          for p in BA RS; do
-            t="${!p}"
-            if [ -z "$t" ]; then echo "$p: nema tokena"; continue; fi
-            echo -n "$p: "
-            curl -s "https://graph.threads.net/v1.0/me?fields=id,username&access_token=$t" | sed 's/"id":"[0-9]*",//'
-            echo
-          done
+          THREADS_TOKEN_BA: ${{ secrets.THREADS_TOKEN_BA }}
+          THREADS_TOKEN_RS: ${{ secrets.THREADS_TOKEN_RS }}
+        run: python tokeni.py provjeri

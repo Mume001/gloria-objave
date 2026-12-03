@@ -2,11 +2,12 @@
 
 Kanal po objavi: "kanal" = threads (zadano), fb ili ig.
 Pokrece ga GitHub Actions. Tokeni su u GitHub secrets:
-THREADS_TOKEN_BA, THREADS_TOKEN_RS (Threads) i META_TOKEN (FB i IG, dugi korisnicki token).
+THREADS_TOKEN_BA, THREADS_TOKEN_RS (Threads, obnovljeni su u tokeni.enc, vidi tokeni.py) i META_TOKEN (FB i IG, dugi korisnicki token).
 Objavljeno se pamti u objavljeno.json.
 """
 import json
 import os
+import tokeni
 import sys
 import time
 import urllib.parse
@@ -125,7 +126,7 @@ def main():
             print(f"PROPUSTENO {o['id']} (prestaro)")
             continue
         ime = "META_TOKEN" if kanal in ("fb", "ig") else f"THREADS_TOKEN_{profil}"
-        token = os.environ.get(ime, "").strip()
+        token = os.environ.get(ime, "").strip() if kanal in ("fb", "ig") else tokeni.daj(profil)
         if not token:
             print(f"NEMA {ime}, preskacem {o['id']}")
             continue

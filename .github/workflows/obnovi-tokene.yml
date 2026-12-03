@@ -1,0 +1,43 @@
+name: Obnovi Threads tokene
+
+on:
+  schedule:
+    # svakog ponedjeljka; obnavlja samo kad tokenu ostane manje od 15 dana (svakih oko 45 dana)
+    - cron: "17 3 * * 1"
+  push:
+    paths:
+      - tokeni.py
+      - .github/workflows/obnovi-tokene.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: objavi
+  cancel-in-progress: false
+
+jobs:
+  obnovi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Obnovi ako treba
+        env:
+          THREADS_TOKEN_BA: ${{ secrets.THREADS_TOKEN_BA }}
+          THREADS_TOKEN_RS: ${{ secrets.THREADS_TOKEN_RS }}
+        run: python tokeni.py obnovi
+      - name: Provjeri da novi tokeni rade
+        env:
+          THREADS_TOKEN_BA: ${{ secrets.THREADS_TOKEN_BA }}
+          THREADS_TOKEN_RS: ${{ secrets.THREADS_TOKEN_RS }}
+        run: python tokeni.py provjeri
+      - name: Sacuvaj tokeni.enc
+        run: |
+          git config user.name "gloria-bot"
+          git config user.email "gloria-bot@users.noreply.github.com"
+          git add tokeni.enc
+          git diff --cached --quiet || (git commit -m "Threads tokeni obnovljeni $(date -u +%F)" && git pull --rebase -q && git push)
