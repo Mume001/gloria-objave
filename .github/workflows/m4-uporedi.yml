@@ -1,0 +1,27 @@
+name: M4 uporedi sa Ads Managerom
+
+# Rucno: ispise M4 brojke po ad setu za period (podrazumijevano last_7d), za poredenje sa Ads Managerom.
+# Samo citanje Meta API; nista ne salje i ne mijenja. VRATI-STARO: obrisati ovaj fajl.
+on:
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "date_preset (last_7d, yesterday, ...)"
+        default: "last_7d"
+
+permissions:
+  contents: read
+
+jobs:
+  uporedi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Uporedi
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python m4.py --uporedi "${{ inputs.period }}"

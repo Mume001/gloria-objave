@@ -225,7 +225,22 @@ def telegram(tekst):
         return bool(json.load(r).get("ok"))
 
 
+def uporedi(token, period):
+    """Brojke po ad setu za poredenje sa Ads Managerom (samo citanje, samo ispis, bez Telegrama)."""
+    out = {}
+    for zemlja, racun in RACUNI.items():
+        ins, g = ad_setovi_insights(token, racun, period)
+        out[zemlja] = {"greska": g, "ad_setovi": {r["adset_id"]: {k: r[k] for k in (
+            "ad_set", "potrosnja", "prikazi", "cpm", "ctr", "cpc", "frekvencija", "razgovori")} for r in ins}}
+    return out
+
+
 def main(argv):
+    if "--uporedi" in argv:
+        token = os.environ.get("META_TOKEN", "").strip()
+        period = argv[argv.index("--uporedi") + 1] if len(argv) > argv.index("--uporedi") + 1 else "last_7d"
+        print(json.dumps(uporedi(token, period), ensure_ascii=False))
+        return 0
     if "--test" not in argv:
         print("M4 radi samo u TEST nacinu (--test) dok Mume ne odobri pravi rad.")
         return 2
