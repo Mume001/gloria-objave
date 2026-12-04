@@ -2,7 +2,8 @@ name: M4 reklame TEST
 
 # M4 (4.12.2026), TEST nacin: samo cita Meta API i salje "TEST:" izvjestaj na Telegram (bot dezurni).
 # Nista ne gasi, ne mijenja i ne trosi. Rezultat se NE sprema u repo (javni repo).
-# VRATI-STARO: obrisati ovaj fajl, m4.py i testovi/test_m4.py (izvjestaj.py je netaknut).
+# Narudzbe iz Sheetova preko servisnog naloga (narudzbe.py, secret GOOGLE_SA_JSON), samo datum i cijena.
+# VRATI-STARO: obrisati ovaj fajl, m4.py, narudzbe.py, testovi/test_m4.py i testovi/test_narudzbe.py (izvjestaj.py je netaknut).
 on:
   schedule:
     # 08:50 i 20:50 Sarajevo (zima, UTC+1)
@@ -25,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Biblioteka za Google Sheets (servisni nalog)
+        run: pip install --quiet "google-auth>=2.30,<3" "requests>=2.32,<3"
       - name: Testovi bez mreze
         run: python -m unittest discover -s testovi
       - name: M4 TEST izvjestaj
@@ -32,4 +35,5 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: python m4.py --test

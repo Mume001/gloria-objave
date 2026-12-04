@@ -3,8 +3,8 @@
 Po ad setu: potrosnja, CPM, CTR, CPC, frekvencija, razgovori, cijena po razgovoru.
 Oznake: odbijene reklame, aktivni ad set sa potrosnjom 0, kraj lifetime kampanje ili ad seta za 2 dana ili manje,
 frekvencija iznad 3. Stanje racuna i rok tokena ako ih API daje.
-Narudzbe iz Sheeta: NE (nema pristupa iz GitHub Actions; ceka servisni nalog, TREBA-MUME). Iz Sheeta se nikad nista
-ne upisuje u ovaj javni repo.
+Narudzbe iz Sheeta: preko servisnog naloga (narudzbe.py, secret GOOGLE_SA_JSON), samo datum i cijena; cijena po
+narudzbi = potrosnja / broj narudzbi tog dana. Iz Sheeta se nikad nista ne upisuje u ovaj javni repo ni u log.
 
 python m4.py --test [--jutro|--vece] [--suho]
   --jutro: jucer cijeli dan (podrazumijevano prije 14:00), --vece: danas do sada.
@@ -18,6 +18,9 @@ import urllib.parse
 import urllib.request
 from datetime import datetime
 
+from datetime import timedelta
+
+import narudzbe
 from izvjestaj import GRAPH, RACUNI, RAZGOVOR, TZ
 
 POLJA_INSIGHTS = "campaign_name,campaign_id,adset_name,adset_id,spend,impressions,reach,frequency,cpm,ctr,cpc,actions"
@@ -140,6 +143,9 @@ def napravi(token, period, sada):
     """Vrati (tekst poruke, podaci za artefakt)."""
     naslov = "jucer" if period == "yesterday" else "danas do sada"
     redovi_poruke, oznake, podaci = [], [], {"vrijeme": sada.isoformat(timespec="minutes"), "period": period, "racuni": {}}
+    dan = sada.date() - timedelta(days=1) if period == "yesterday" else sada.date()
+    narudzbe_sve = narudzbe.procitaj(dan)
+    narudzbe_redovi = []
     for zemlja, racun in RACUNI.items():
         ins, g1 = ad_setovi_insights(token, racun, period)
         akt, g2 = aktivni_ad_setovi(token, racun)
@@ -151,6 +157,16 @@ def napravi(token, period, sada):
         ukr = sum(r["razgovori"] for r in ins)
         redovi_poruke.append(f"{zemlja} {naslov}: {km(uk)} USD, {ukr} razg, "
                              + (f"{km(uk / ukr)} po razg" if ukr else "nema razgovora"))
+        nz = narudzbe_sve.get(zemlja)
+        if nz and "greska" not in nz:
+            n = nz["dan"]
+            narudzbe_redovi.append(f"{zemlja}: {n} narudzbi {naslov} (promet {km(nz['promet_dan'])} {nz['valuta']}), "
+                                   + (f"{km(uk / n)} USD po narudzbi" if n else ("potroseno bez narudzbe" if uk else "nema potrosnje"))
+                                   + f"; zadnjih 7 dana {nz['sedmica']} narudzbi, promet {km(nz['promet_sedmica'])} {nz['valuta']}")
+            podaci["racuni"][zemlja]["narudzbe"] = nz
+        elif nz:
+            narudzbe_redovi.append(f"{zemlja}: Sheet nije procitan ({nz['greska']})")
+            oznake.append(f"{zemlja} dio nije procitan: Sheet narudzbi ({nz['greska']})")
         for r in sorted(ins, key=lambda r: -r["potrosnja"]):
             pr = km(r["po_razgovoru"]) if r["po_razgovoru"] is not None else "nema"
             redovi_poruke.append(f"  {r['ad_set'][:28]}: {km(r['potrosnja'])} USD, CPM {km(r['cpm'])}, CTR {km(r['ctr'])}%, "
@@ -189,7 +205,12 @@ def napravi(token, period, sada):
     tekst = [f"TEST: Gloria reklame, {'jutro' if period == 'yesterday' else 'vece'} {sada:%d.%m. %H:%M} (samo citanje, nista nije mijenjano)"]
     tekst += redovi_poruke
     tekst.append("Oznake: " + ("; ".join(oznake) if oznake else "nema"))
-    tekst.append(f"Narudzbe iz Sheeta: nema pristupa (ceka servisni nalog). Meta {tok}.")
+    if narudzbe_redovi:
+        tekst.append("Narudzbe iz Sheeta:")
+        tekst += ["  " + r for r in narudzbe_redovi]
+    else:
+        tekst.append("Narudzbe iz Sheeta: nema GOOGLE_SA_JSON.")
+    tekst.append(f"Meta {tok}.")
     podaci["oznake"], podaci["token"] = oznake, tok
     return "\n".join(tekst), podaci
 
