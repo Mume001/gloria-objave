@@ -18,3 +18,4 @@ Objave idu u 10, 12, 15 i 20 sati. GitHub zna kasniti 5 do 15 minuta.
 ## Dodano 4.12.2026 (M4, TEST)
 - m4.py + workflow "M4 reklame TEST" (08:50 i 20:50): po ad setu potrosnja, CPM, CTR, CPC, frekvencija, razgovori, cijena po razgovoru; oznake (odbijene reklame, aktivno bez potrosnje, kraj kampanje za 2 dana, frekvencija iznad 3, stanje racuna). Samo cita; poruka "TEST:" na Telegram. Rezultat se ne sprema u repo.
 - Secrets: TELEGRAM_TOKEN i TELEGRAM_CHAT_ID (bot dezurni). Narudzbe iz Sheeta se ne citaju ovdje.
+- meta_plan.py (M5, 4.12.2026): plan sedmice -> FB i IG stavke za objavi.py (`napravi`) i suha proba bez objavljivanja (`suho`). Stavke se u plan.json dodaju tek kad se za te dane ugasi zakazivanje u Business Suiteu (nikad dvaput ista objava).
