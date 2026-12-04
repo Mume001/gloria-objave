@@ -1,0 +1,227 @@
+{
+ "vrijeme": "2026-12-04T02:07+01:00",
+ "period": "yesterday",
+ "token": "token istice 01.02.2027",
+ "oznake": [
+  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (jucer)",
+  "BiH reklama BiH_ABO_paket_3x50 (BiH - Paket 3x50): DISAPPROVED",
+  "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
+  "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
+  "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
+  "RS racun: u grace periodu"
+ ],
+ "akcija": [
+  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (jucer)",
+  "BiH reklama BiH_ABO_paket_3x50 (BiH - Paket 3x50): DISAPPROVED",
+  "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
+  "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
+  "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
+  "RS racun: u grace periodu"
+ ],
+ "racuni": {
+  "BiH": {
+   "racun": {
+    "account_status": 1,
+    "currency": "USD",
+    "amount_spent": "64569",
+    "spend_cap": "0",
+    "balance": "4936"
+   },
+   "novac": null,
+   "ad_setovi": [
+    {
+     "adset_id": "120251386863930035",
+     "ad_set": "BiH - Broad Pack 1 - Paketi",
+     "kampanja": "BiH - Start - Paketi",
+     "potrosnja": 106.88,
+     "razgovori": 35,
+     "frekvencija": 1.300443,
+     "cpm": 2.055661,
+     "ctr": 1.229012,
+     "cpc": 0.167261
+    },
+    {
+     "adset_id": "120251405162360035",
+     "ad_set": "BiH - Broad Pack 4 - Heroj 189",
+     "kampanja": "BiH - Start - Paketi",
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
+    },
+    {
+     "adset_id": "120251447817190035",
+     "ad_set": "BiH - Proba 50ml",
+     "kampanja": "BiH - ABO Test - Dnevni",
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 1.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
+    },
+    {
+     "adset_id": "120251447817210035",
+     "ad_set": "BiH - Paket 3x100",
+     "kampanja": "BiH - ABO Test - Dnevni",
+     "potrosnja": 51.6,
+     "razgovori": 14,
+     "frekvencija": 1.472078,
+     "cpm": 2.431668,
+     "ctr": 1.036758,
+     "cpc": 0.234545
+    },
+    {
+     "adset_id": "120251447817270035",
+     "ad_set": "BiH - Paket 3x50",
+     "kampanja": "BiH - ABO Test - Dnevni",
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
+    }
+   ],
+   "aktivni": [
+    {
+     "id": "120251447817270035",
+     "ime": "BiH - Paket 3x50",
+     "kraj": null,
+     "kampanja_kraj": null,
+     "dnevni_budzet": "1500",
+     "ukupni_budzet": "0"
+    },
+    {
+     "id": "120251447817210035",
+     "ime": "BiH - Paket 3x100",
+     "kraj": null,
+     "kampanja_kraj": null,
+     "dnevni_budzet": "5000",
+     "ukupni_budzet": "0"
+    },
+    {
+     "id": "120251405162240035",
+     "ime": "BiH - Broad Pack 2 - Proba 50ml",
+     "kraj": "2026-12-12T23:00:00+0100",
+     "kampanja_kraj": "2026-12-12T23:00:00+0100",
+     "dnevni_budzet": null,
+     "ukupni_budzet": null
+    },
+    {
+     "id": "120251386863930035",
+     "ime": "BiH - Broad Pack 1 - Paketi",
+     "kraj": "2026-12-12T23:00:00+0100",
+     "kampanja_kraj": "2026-12-12T23:00:00+0100",
+     "dnevni_budzet": null,
+     "ukupni_budzet": null
+    }
+   ]
+  },
+  "RS": {
+   "racun": {
+    "account_status": 9,
+    "currency": "USD",
+    "amount_spent": "44533",
+    "spend_cap": "0",
+    "balance": "3707"
+   },
+   "novac": null,
+   "ad_setovi": [
+    {
+     "adset_id": "120253050837850374",
+     "ad_set": "RS - Broad Pack 1 - Paketi",
+     "kampanja": "RS - Start - Paketi",
+     "potrosnja": 0.0,
+     "razgovori": 1,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
+    },
+    {
+     "adset_id": "120253109512010374",
+     "ad_set": "RS - 189",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 30.52,
+     "razgovori": 25,
+     "frekvencija": 1.186622,
+     "cpm": 2.150507,
+     "ctr": 2.508455,
+     "cpc": 0.08573
+    },
+    {
+     "adset_id": "120253109512350374",
+     "ad_set": "RS - 274",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 14.06,
+     "razgovori": 7,
+     "frekvencija": 1.313849,
+     "cpm": 3.554095,
+     "ctr": 1.971689,
+     "cpc": 0.180256
+    },
+    {
+     "adset_id": "120253109512380374",
+     "ad_set": "RS - Paket 3x100",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 35.47,
+     "razgovori": 32,
+     "frekvencija": 1.418548,
+     "cpm": 3.035256,
+     "ctr": 2.567174,
+     "cpc": 0.118233
+    },
+    {
+     "adset_id": "120253109512560374",
+     "ad_set": "RS - Paket 3x50",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 13.07,
+     "razgovori": 9,
+     "frekvencija": 1.290127,
+     "cpm": 5.129513,
+     "ctr": 3.257457,
+     "cpc": 0.15747
+    }
+   ],
+   "aktivni": [
+    {
+     "id": "120253109512560374",
+     "ime": "RS - Paket 3x50",
+     "kraj": null,
+     "kampanja_kraj": null,
+     "dnevni_budzet": "1500",
+     "ukupni_budzet": "0"
+    },
+    {
+     "id": "120253109512380374",
+     "ime": "RS - Paket 3x100",
+     "kraj": null,
+     "kampanja_kraj": null,
+     "dnevni_budzet": "3400",
+     "ukupni_budzet": "0"
+    },
+    {
+     "id": "120253109512350374",
+     "ime": "RS - 274",
+     "kraj": null,
+     "kampanja_kraj": null,
+     "dnevni_budzet": "1500",
+     "ukupni_budzet": "0"
+    },
+    {
+     "id": "120253109512010374",
+     "ime": "RS - 189",
+     "kraj": null,
+     "kampanja_kraj": null,
+     "dnevni_budzet": "3500",
+     "ukupni_budzet": "0"
+    }
+   ]
+  }
+ }
+}
