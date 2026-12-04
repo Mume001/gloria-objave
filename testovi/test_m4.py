@@ -56,3 +56,25 @@ class M4Test(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class M4PraviTest(unittest.TestCase):
+    """4.12.2026: pravi rad. Javni izlaz (m4/oznake.json) nikad nema nista iz Sheeta."""
+
+    def test_javni_izlaz_bez_sheeta(self):
+        with mock.patch.object(m4, "sve", lazni_sve), mock.patch.object(m4, "get", lazni_get), \
+             mock.patch.object(m4.narudzbe, "procitaj", lambda d: {"BiH": {"dan": 3, "promet_dan": 360.0, "sedmica": 9,
+                                                                          "promet_sedmica": 1080.0, "valuta": "KM"},
+                                                                  "RS": {"greska": "Sheets HTTP 403"}}):
+            tekst, podaci = m4.napravi("x", "yesterday", SADA)
+        j = m4.javni_izlaz(podaci)
+        s = str(j)
+        self.assertNotIn("promet", s)
+        self.assertNotIn("Sheet", s)
+        self.assertNotIn("narudzbe", s)
+        self.assertTrue(any("DISAPPROVED" in o for o in j["akcija"]))
+        self.assertIn("ad_setovi", j["racuni"]["BiH"])
+
+    def test_novac(self):
+        self.assertEqual(m4.novac({"spend_cap": "50000", "amount_spent": "45000"}, 30), {"ostalo_usd": 50.0, "dana": 1.7})
+        self.assertIsNone(m4.novac({"amount_spent": "45000"}, 30))

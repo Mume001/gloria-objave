@@ -4,10 +4,8 @@ name: M4 reklame TEST
 # Nista ne gasi, ne mijenja i ne trosi. Rezultat se NE sprema u repo (javni repo).
 # Narudzbe iz Sheetova preko servisnog naloga (narudzbe.py, secret GOOGLE_SA_JSON), samo datum i cijena.
 # VRATI-STARO: obrisati ovaj fajl, m4.py, narudzbe.py, testovi/test_m4.py i testovi/test_narudzbe.py (izvjestaj.py je netaknut).
+# 4.12.2026: raspored prebacen na "M4 reklame" (m4.yml, pravi rad); ovaj ostaje samo za rucnu probu.
 on:
-  schedule:
-    # 08:50 i 20:50 Sarajevo (zima, UTC+1)
-    - cron: "50 7,19 * * *"
   workflow_dispatch:
 
 permissions:

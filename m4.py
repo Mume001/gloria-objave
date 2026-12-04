@@ -198,6 +198,13 @@ def napravi(token, period, sada):
             redovi_poruke.append("  " + ", ".join(dio))
             if rac.get("account_status") not in (1, None):
                 oznake.append(f"{zemlja} racun: {st}")
+            nov = novac(rac, uk if period == "yesterday" else 0)
+            podaci["racuni"][zemlja]["novac"] = nov
+            if nov:
+                redovi_poruke.append(f"  uplaceno preostalo {km(nov['ostalo_usd'])} USD"
+                                     + (f", oko {km(nov['dana'])} dana" if nov["dana"] is not None else ""))
+                if nov["dana"] is not None and nov["dana"] < 2:
+                    oznake.append(f"{zemlja} NOVAC: ostalo {km(nov['ostalo_usd'])} USD, manje od 2 dana")
         for g in (g1, g2, g3):
             if g:
                 oznake.append(f"{zemlja} dio nije procitan: {g[:90]}")
@@ -213,6 +220,43 @@ def napravi(token, period, sada):
     tekst.append(f"Meta {tok}.")
     podaci["oznake"], podaci["token"] = oznake, tok
     return "\n".join(tekst), podaci
+
+
+AKCIJA = ("DISAPPROVED", "WITH_ISSUES", "potrosnja 0", "zavrsava", "frekvencija", "racun:", "NOVAC")
+
+
+def novac(rac, potrosnja_dan):
+    """Ostatak uplacenog novca ako ga API daje (spend_cap - amount_spent), i oko koliko dana traje."""
+    try:
+        cap, potroseno = int(rac.get("spend_cap") or 0), int(rac.get("amount_spent") or 0)
+    except (TypeError, ValueError):
+        return None
+    if cap <= 0:
+        return None
+    ostalo = (cap - potroseno) / 100
+    dana = ostalo / potrosnja_dan if potrosnja_dan > 0 else None
+    return {"ostalo_usd": round(ostalo, 2), "dana": round(dana, 1) if dana is not None else None}
+
+
+def javni_izlaz(podaci):
+    """Za m4/oznake.json u JAVNOM repou: samo Meta brojke i oznake. Nista iz Sheeta (narudzbe) ne ide ovdje."""
+    out = {"vrijeme": podaci["vrijeme"], "period": podaci["period"], "token": podaci.get("token"),
+           "oznake": [o for o in podaci["oznake"] if "Sheet" not in o],
+           "akcija": [o for o in podaci["oznake"] if "Sheet" not in o and any(a in o for a in AKCIJA)],
+           "racuni": {}}
+    for z, r in podaci["racuni"].items():
+        rac = r.get("racun", {})
+        out["racuni"][z] = {
+            "racun": {k: rac.get(k) for k in ("account_status", "currency", "amount_spent", "spend_cap", "balance")},
+            "novac": r.get("novac"),
+            "ad_setovi": [{k: x[k] for k in ("adset_id", "ad_set", "kampanja", "potrosnja", "razgovori", "frekvencija",
+                                              "cpm", "ctr", "cpc")} for x in r.get("insights", [])],
+            "aktivni": [{"id": a.get("id"), "ime": a.get("name"), "kraj": a.get("end_time"),
+                         "kampanja_kraj": (a.get("campaign") or {}).get("stop_time"),
+                         "dnevni_budzet": a.get("daily_budget"), "ukupni_budzet": a.get("lifetime_budget")}
+                        for a in r.get("aktivni", [])],
+        }
+    return out
 
 
 def telegram(tekst):
@@ -241,8 +285,9 @@ def main(argv):
         period = argv[argv.index("--uporedi") + 1] if len(argv) > argv.index("--uporedi") + 1 else "last_7d"
         print(json.dumps(uporedi(token, period), ensure_ascii=False))
         return 0
-    if "--test" not in argv:
-        print("M4 radi samo u TEST nacinu (--test) dok Mume ne odobri pravi rad.")
+    pravi = "--pravi" in argv  # 4.12.2026: pravi rad poslije poredenja 7 dana sa Ads Managerom (98 od 98 isto)
+    if "--test" not in argv and not pravi:
+        print("M4: --test ili --pravi")
         return 2
     token = os.environ.get("META_TOKEN", "").strip()
     if not token:
@@ -252,6 +297,13 @@ def main(argv):
     vece = "--vece" in argv or ("--jutro" not in argv and sada.hour >= 14)
     tekst, podaci = napravi(token, "today" if vece else "yesterday", sada)
     tekst = tekst.replace("–", " do ").replace("—", ", ")
+    if pravi:
+        nivo = "UPOZORENJE" if javni_izlaz(podaci)["akcija"] else "INFO"
+        tekst = tekst.replace("TEST: Gloria reklame", f"{nivo}: Gloria reklame", 1).replace(
+            "(samo citanje, nista nije mijenjano)", "(skripta samo broji; odluke donosi Claude po oznakama)", 1)
+        os.makedirs("m4", exist_ok=True)
+        with open("m4/oznake.json", "w", encoding="utf-8") as f:
+            json.dump(javni_izlaz(podaci), f, ensure_ascii=False, indent=1)
     os.makedirs("m4-izlaz", exist_ok=True)
     with open("m4-izlaz/m4.json", "w", encoding="utf-8") as f:
         json.dump(podaci, f, ensure_ascii=False, indent=1)
