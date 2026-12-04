@@ -14,3 +14,7 @@ Objave idu u 10, 12, 15 i 20 sati. GitHub zna kasniti 5 do 15 minuta.
 - izvjestaj.py + workflow "Izvjestaj reklama" (08:40 i 19:40): potrosnja i razgovori po grupi u izvjestaji/zadnji.md.
 - pravila.py + workflow "Postavi Meta pravila" (rucno, jednom): automatsko gasenje losih grupa.
 - Secret META_TOKEN: dugi korisnicki Meta token (pages_manage_posts, pages_read_engagement, instagram_basic, instagram_content_publish, ads_read, ads_management). Vrijednost nikad u repo.
+
+## Dodano 4.12.2026 (M4, TEST)
+- m4.py + workflow "M4 reklame TEST" (08:50 i 20:50): po ad setu potrosnja, CPM, CTR, CPC, frekvencija, razgovori, cijena po razgovoru; oznake (odbijene reklame, aktivno bez potrosnje, kraj kampanje za 2 dana, frekvencija iznad 3, stanje racuna). Samo cita; poruka "TEST:" na Telegram. Rezultat se ne sprema u repo.
+- Secrets: TELEGRAM_TOKEN i TELEGRAM_CHAT_ID (bot dezurni). Narudzbe iz Sheeta se ne citaju ovdje.

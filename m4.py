@@ -1,0 +1,240 @@
+"""M4 reklame Gloria (TEST nacin, 4.12.2026). Samo CITA Meta API (GET); nista ne gasi, ne mijenja i ne trosi.
+
+Po ad setu: potrosnja, CPM, CTR, CPC, frekvencija, razgovori, cijena po razgovoru.
+Oznake: odbijene reklame, aktivni ad set sa potrosnjom 0, kraj lifetime kampanje ili ad seta za 2 dana ili manje,
+frekvencija iznad 3. Stanje racuna i rok tokena ako ih API daje.
+Narudzbe iz Sheeta: NE (nema pristupa iz GitHub Actions; ceka servisni nalog, TREBA-MUME). Iz Sheeta se nikad nista
+ne upisuje u ovaj javni repo.
+
+python m4.py --test [--jutro|--vece] [--suho]
+  --jutro: jucer cijeli dan (podrazumijevano prije 14:00), --vece: danas do sada.
+  --suho: ispis bez slanja na Telegram.
+Secrets: META_TOKEN (citanje), TELEGRAM_TOKEN i TELEGRAM_CHAT_ID (bot dezurni). Tajne se nikad ne ispisuju.
+"""
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime
+
+from izvjestaj import GRAPH, RACUNI, RAZGOVOR, TZ
+
+POLJA_INSIGHTS = "campaign_name,campaign_id,adset_name,adset_id,spend,impressions,reach,frequency,cpm,ctr,cpc,actions"
+FREKV_PRAG = 3.0
+KRAJ_DANA = 2
+
+
+def get(put, p, token):
+    """Samo GET. Greska vraca {'greska': ...} da izvjestaj ide dalje bez tog dijela."""
+    q = dict(p, access_token=token)
+    url = f"{GRAPH}{put}?{urllib.parse.urlencode(q)}"
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            poruka = json.loads(e.read().decode()).get("error", {}).get("message", "")[:160]
+        except Exception:
+            poruka = ""
+        return {"greska": f"{put} HTTP {e.code} {poruka}"}
+    except Exception as e:
+        return {"greska": f"{put} {type(e).__name__}"}
+
+
+def sve(put, p, token):
+    """Sve stranice rezultata (paging.next), najvise 10 stranica."""
+    r = get(put, p, token)
+    if "greska" in r:
+        return r
+    data = list(r.get("data", []))
+    n = 0
+    while r.get("paging", {}).get("next") and n < 10:
+        try:
+            with urllib.request.urlopen(r["paging"]["next"], timeout=60) as o:
+                r = json.load(o)
+        except Exception as e:
+            return {"data": data, "greska": f"{put} stranica {n + 2}: {type(e).__name__}"}
+        data += r.get("data", [])
+        n += 1
+    return {"data": data}
+
+
+def broj(x, k):
+    try:
+        return float(x.get(k) or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def razgovori(x):
+    return sum(int(float(a.get("value", 0))) for a in x.get("actions", []) or [] if a.get("action_type") == RAZGOVOR)
+
+
+def ad_setovi_insights(token, racun, period):
+    r = sve(f"/act_{racun}/insights", {"level": "adset", "date_preset": period, "limit": "100",
+                                        "fields": POLJA_INSIGHTS}, token)
+    redovi = []
+    for x in r.get("data", []):
+        raz = razgovori(x)
+        sp = broj(x, "spend")
+        redovi.append({"kampanja": x.get("campaign_name", ""), "ad_set": x.get("adset_name", ""),
+                       "adset_id": x.get("adset_id"), "potrosnja": sp, "prikazi": int(broj(x, "impressions")),
+                       "doseg": int(broj(x, "reach")), "frekvencija": broj(x, "frequency"), "cpm": broj(x, "cpm"),
+                       "ctr": broj(x, "ctr"), "cpc": broj(x, "cpc"), "razgovori": raz,
+                       "po_razgovoru": (sp / raz) if raz else None})
+    return redovi, r.get("greska")
+
+
+def aktivni_ad_setovi(token, racun):
+    r = sve(f"/act_{racun}/adsets", {"fields": "id,name,effective_status,end_time,lifetime_budget,daily_budget,"
+                                               "campaign{name,stop_time,lifetime_budget,effective_status}",
+                                     "effective_status": json.dumps(["ACTIVE"]), "limit": "100"}, token)
+    return r.get("data", []), r.get("greska")
+
+
+def odbijene_reklame(token, racun):
+    r = sve(f"/act_{racun}/ads", {"fields": "id,name,effective_status,adset{name}",
+                                  "effective_status": json.dumps(["DISAPPROVED", "WITH_ISSUES"]), "limit": "100"}, token)
+    return r.get("data", []), r.get("greska")
+
+
+def stanje_racuna(token, racun):
+    r = get(f"/act_{racun}", {"fields": "name,account_status,disable_reason,currency,balance,amount_spent,spend_cap,"
+                                        "is_prepay_account"}, token)
+    if "greska" in r:
+        r = get(f"/act_{racun}", {"fields": "name,account_status,currency,amount_spent,spend_cap"}, token)
+    return r
+
+
+def rok_tokena(token):
+    r = get("/debug_token", {"input_token": token}, token)
+    d = r.get("data", {}) if "greska" not in r else {}
+    exp = d.get("expires_at")
+    if exp == 0:
+        return "token ne istice"
+    if exp:
+        return f"token istice {datetime.fromtimestamp(exp, TZ):%d.%m.%Y}"
+    return "rok tokena nepoznat" + (f" ({r['greska']})" if "greska" in r else "")
+
+
+def kraj_za(vrijeme, sada):
+    if not vrijeme:
+        return None
+    try:
+        t = datetime.strptime(vrijeme, "%Y-%m-%dT%H:%M:%S%z")
+    except ValueError:
+        return None
+    return (t - sada).total_seconds() / 86400
+
+
+STATUS_RACUNA = {1: "aktivan", 2: "ugasen", 3: "neplaceno", 7: "na provjeri", 8: "ceka placanje", 9: "u grace periodu",
+                 100: "zatvaranje", 101: "zatvoren"}
+
+
+def km(x):
+    return f"{x:.2f}".replace(".", ",")
+
+
+def napravi(token, period, sada):
+    """Vrati (tekst poruke, podaci za artefakt)."""
+    naslov = "jucer" if period == "yesterday" else "danas do sada"
+    redovi_poruke, oznake, podaci = [], [], {"vrijeme": sada.isoformat(timespec="minutes"), "period": period, "racuni": {}}
+    for zemlja, racun in RACUNI.items():
+        ins, g1 = ad_setovi_insights(token, racun, period)
+        akt, g2 = aktivni_ad_setovi(token, racun)
+        odb, g3 = odbijene_reklame(token, racun)
+        rac = stanje_racuna(token, racun)
+        podaci["racuni"][zemlja] = {"insights": ins, "aktivni": akt, "odbijene": odb,
+                                    "racun": {k: v for k, v in rac.items() if k != "id"}}
+        uk = sum(r["potrosnja"] for r in ins)
+        ukr = sum(r["razgovori"] for r in ins)
+        redovi_poruke.append(f"{zemlja} {naslov}: {km(uk)} USD, {ukr} razg, "
+                             + (f"{km(uk / ukr)} po razg" if ukr else "nema razgovora"))
+        for r in sorted(ins, key=lambda r: -r["potrosnja"]):
+            pr = km(r["po_razgovoru"]) if r["po_razgovoru"] is not None else "nema"
+            redovi_poruke.append(f"  {r['ad_set'][:28]}: {km(r['potrosnja'])} USD, CPM {km(r['cpm'])}, CTR {km(r['ctr'])}%, "
+                                 f"CPC {km(r['cpc'])}, frekv {km(r['frekvencija'])}, {r['razgovori']} razg, {pr} po razg")
+            if r["frekvencija"] > FREKV_PRAG:
+                oznake.append(f"{zemlja} {r['ad_set'][:28]}: frekvencija {km(r['frekvencija'])} (iznad 3)")
+        potrosnja_po_id = {r["adset_id"]: r["potrosnja"] for r in ins}
+        for a in akt:
+            if potrosnja_po_id.get(a.get("id"), 0) == 0:
+                oznake.append(f"{zemlja} {a.get('name', '')[:28]}: aktivan, potrosnja 0 ({naslov})")
+            for ime, kraj in (("ad set", a.get("end_time")), ("kampanja", (a.get("campaign") or {}).get("stop_time"))):
+                dana = kraj_za(kraj, sada)
+                if dana is not None and 0 <= dana <= KRAJ_DANA:
+                    oznake.append(f"{zemlja} {a.get('name', '')[:28]}: {ime} zavrsava {kraj[:10]} (za {dana:.1f} dana)")
+        for o in odb:
+            oznake.append(f"{zemlja} reklama {o.get('name', '')[:30]} ({(o.get('adset') or {}).get('name', '')[:20]}): "
+                          f"{o.get('effective_status')}")
+        if "greska" in rac:
+            redovi_poruke.append(f"  racun: nije procitan ({rac['greska'][:80]})")
+        else:
+            st = STATUS_RACUNA.get(rac.get("account_status"), rac.get("account_status"))
+            dio = [f"racun {st}"]
+            if rac.get("amount_spent") is not None:
+                dio.append(f"potroseno ukupno {km(int(rac['amount_spent']) / 100)} {rac.get('currency', '')}")
+            if rac.get("spend_cap") not in (None, "0", 0):
+                dio.append(f"limit {km(int(rac['spend_cap']) / 100)}")
+            if rac.get("balance") not in (None, "0", 0):
+                dio.append(f"dug za naplatu {km(int(rac['balance']) / 100)}")
+            redovi_poruke.append("  " + ", ".join(dio))
+            if rac.get("account_status") not in (1, None):
+                oznake.append(f"{zemlja} racun: {st}")
+        for g in (g1, g2, g3):
+            if g:
+                oznake.append(f"{zemlja} dio nije procitan: {g[:90]}")
+    tok = rok_tokena(token)
+    tekst = [f"TEST: Gloria reklame, {'jutro' if period == 'yesterday' else 'vece'} {sada:%d.%m. %H:%M} (samo citanje, nista nije mijenjano)"]
+    tekst += redovi_poruke
+    tekst.append("Oznake: " + ("; ".join(oznake) if oznake else "nema"))
+    tekst.append(f"Narudzbe iz Sheeta: nema pristupa (ceka servisni nalog). Meta {tok}.")
+    podaci["oznake"], podaci["token"] = oznake, tok
+    return "\n".join(tekst), podaci
+
+
+def telegram(tekst):
+    tok, cid = os.environ.get("TELEGRAM_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not tok or not cid:
+        print("nema TELEGRAM_TOKEN ili TELEGRAM_CHAT_ID, poruka nije poslana")
+        return False
+    data = urllib.parse.urlencode({"chat_id": cid, "text": tekst[:4000], "disable_web_page_preview": "true"}).encode()
+    with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=30) as r:
+        return bool(json.load(r).get("ok"))
+
+
+def main(argv):
+    if "--test" not in argv:
+        print("M4 radi samo u TEST nacinu (--test) dok Mume ne odobri pravi rad.")
+        return 2
+    token = os.environ.get("META_TOKEN", "").strip()
+    if not token:
+        print("NEMA META_TOKEN")
+        return 1
+    sada = datetime.now(TZ)
+    vece = "--vece" in argv or ("--jutro" not in argv and sada.hour >= 14)
+    tekst, podaci = napravi(token, "today" if vece else "yesterday", sada)
+    tekst = tekst.replace("–", " do ").replace("—", ", ")
+    os.makedirs("m4-izlaz", exist_ok=True)
+    with open("m4-izlaz/m4.json", "w", encoding="utf-8") as f:
+        json.dump(podaci, f, ensure_ascii=False, indent=1)
+    if os.environ.get("GITHUB_ACTIONS"):
+        # javni repo: logovi su javni, pa u log ide samo sazetak (brojke idu samo na Telegram)
+        greske = [o for o in podaci["oznake"] if "nije procitan" in o]
+        print(f"{tekst.splitlines()[0]}; ad setova {sum(len(r['insights']) for r in podaci['racuni'].values())}, "
+              f"oznaka {len(podaci['oznake'])}, dijelova nije procitano {len(greske)}; {podaci['token']}")
+        for g in greske:
+            print(g)
+    else:
+        print(tekst)
+    if "--suho" in argv:
+        return 0
+    if not os.environ.get("TELEGRAM_TOKEN") or not os.environ.get("TELEGRAM_CHAT_ID"):
+        print("TELEGRAM_TOKEN ili TELEGRAM_CHAT_ID nije postavljen u Secrets; izvjestaj napravljen, poruka nije poslana")
+        return 0
+    return 0 if telegram(tekst) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

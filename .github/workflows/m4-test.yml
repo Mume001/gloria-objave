@@ -1,0 +1,35 @@
+name: M4 reklame TEST
+
+# M4 (4.12.2026), TEST nacin: samo cita Meta API i salje "TEST:" izvjestaj na Telegram (bot dezurni).
+# Nista ne gasi, ne mijenja i ne trosi. Rezultat se NE sprema u repo (javni repo).
+# VRATI-STARO: obrisati ovaj fajl, m4.py i testovi/test_m4.py (izvjestaj.py je netaknut).
+on:
+  schedule:
+    # 08:50 i 20:50 Sarajevo (zima, UTC+1)
+    - cron: "50 7,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m4-test
+  cancel-in-progress: false
+
+jobs:
+  m4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testovi bez mreze
+        run: python -m unittest discover -s testovi
+      - name: M4 TEST izvjestaj
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python m4.py --test
