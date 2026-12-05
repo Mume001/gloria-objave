@@ -139,6 +139,70 @@ def km(x):
     return f"{x:.2f}".replace(".", ",")
 
 
+def poruka_rijec(n):
+    """1 poruka, 2 poruke, 5 poruka, 22 poruke."""
+    return "poruke" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "poruka"
+
+
+def kratko(ime):
+    """Ime ad seta bez prefiksa zemlje i 'Dec'."""
+    for p in ("BiH - ", "RS - ", "Dec - "):
+        if ime.startswith(p):
+            ime = ime[len(p):]
+    return ime[:26]
+
+
+def poruka(podaci, narudzbe_sve, sada, nivo="TEST"):
+    """Kratka Telegram poruka za Mumu (5.12.2026, Mume: stara je bila nečitljiva).
+    Samo ono što treba: po zemlji potrošnja, poruke, cijena po poruci, narudžbe, šta je dobro, šta je skupo, šta je odbijeno."""
+    naslov = "jučer" if podaci["period"] == "yesterday" else "danas do sada"
+    t = [f"{nivo}: Gloria reklame {sada.day}.{sada.month}. u {sada:%H:%M} ({naslov})"]
+    for zemlja, r in podaci["racuni"].items():
+        ins = [x for x in r.get("insights", []) if x["potrosnja"] > 0]
+        uk = sum(x["potrosnja"] for x in ins)
+        ukr = sum(x["razgovori"] for x in ins)
+        t.append("")
+        t.append(f"{zemlja}: {km(uk)} USD, {ukr} {poruka_rijec(ukr)}, "
+                 + (f"{km(uk / ukr)} USD po poruci" if ukr else "nema poruka"))
+        nz = narudzbe_sve.get(zemlja)
+        if nz and "greska" not in nz:
+            n = nz["dan"]
+            t.append(f"Narudžbe: {n} ({km(nz['promet_dan'])} {nz['valuta']})"
+                     + (f", {km(uk / n)} USD po narudžbi" if n else ""))
+        elif nz:
+            t.append("Narudžbe: Sheet nije pročitan")
+        dobri = sorted([x for x in ins if x["razgovori"]], key=lambda x: x["po_razgovoru"])
+        jeftini = [x for x in dobri if x["po_razgovoru"] < 4][:3]
+        if jeftini:
+            t.append("Najjeftinije: " + ", ".join(f"{kratko(x['ad_set'])} {km(x['po_razgovoru'])}" for x in jeftini))
+        skupi = [x for x in dobri if x["po_razgovoru"] >= 4]
+        skupi += [x for x in ins if not x["razgovori"] and x["potrosnja"] >= 4]
+        if skupi:
+            t.append("Skupo (4 USD ili više po poruci): " + ", ".join(
+                f"{kratko(x['ad_set'])} " + (km(x["po_razgovoru"]) if x["razgovori"] else f"{km(x['potrosnja'])} USD bez poruke")
+                for x in skupi))
+        odb = [o for o in r.get("odbijene", []) if o.get("effective_status") == "DISAPPROVED"]
+        if odb:
+            t.append("Odbijene reklame: " + ", ".join(kratko((o.get("adset") or {}).get("name", "") or o.get("name", ""))
+                                                      for o in odb))
+        rac = r.get("racun", {})
+        if "greska" in rac:
+            t.append("Račun: nije pročitan")
+        elif rac.get("account_status") not in (1, None):
+            t.append(f"Račun: {STATUS_RACUNA.get(rac.get('account_status'), rac.get('account_status'))}")
+        nov = r.get("novac")
+        if nov:
+            t.append(f"Novac: ostalo {km(nov['ostalo_usd'])} USD"
+                     + (f", oko {km(nov['dana'])} dana" if nov["dana"] is not None else ""))
+    greske = [o for o in podaci["oznake"] if "nije procitan" in o and "Sheet" not in o]
+    if greske:
+        t.append("")
+        t.append("Nije pročitano: " + "; ".join(g[:60] for g in greske))
+    if podaci.get("token") and "ne istice" not in podaci["token"]:
+        t.append(f"Meta {podaci['token']}.")
+    return "\n".join(t)
+
+
 def napravi(token, period, sada):
     """Vrati (tekst poruke, podaci za artefakt)."""
     naslov = "jucer" if period == "yesterday" else "danas do sada"
@@ -209,17 +273,8 @@ def napravi(token, period, sada):
             if g:
                 oznake.append(f"{zemlja} dio nije procitan: {g[:90]}")
     tok = rok_tokena(token)
-    tekst = [f"TEST: Gloria reklame, {'jutro' if period == 'yesterday' else 'vece'} {sada:%d.%m. %H:%M} (samo citanje, nista nije mijenjano)"]
-    tekst += redovi_poruke
-    tekst.append("Oznake: " + ("; ".join(oznake) if oznake else "nema"))
-    if narudzbe_redovi:
-        tekst.append("Narudzbe iz Sheeta:")
-        tekst += ["  " + r for r in narudzbe_redovi]
-    else:
-        tekst.append("Narudzbe iz Sheeta: nema GOOGLE_SA_JSON.")
-    tekst.append(f"Meta {tok}.")
     podaci["oznake"], podaci["token"] = oznake, tok
-    return "\n".join(tekst), podaci
+    return poruka(podaci, narudzbe_sve, sada), podaci
 
 
 AKCIJA = ("DISAPPROVED", "WITH_ISSUES", "potrosnja 0", "zavrsava", "frekvencija", "racun:", "NOVAC")
@@ -298,9 +353,8 @@ def main(argv):
     tekst, podaci = napravi(token, "today" if vece else "yesterday", sada)
     tekst = tekst.replace("–", " do ").replace("—", ", ")
     if pravi:
-        nivo = "UPOZORENJE" if javni_izlaz(podaci)["akcija"] else "INFO"
-        tekst = tekst.replace("TEST: Gloria reklame", f"{nivo}: Gloria reklame", 1).replace(
-            "(samo citanje, nista nije mijenjano)", "(skripta samo broji; odluke donosi Claude po oznakama)", 1)
+        nivo = "UPOZORENJE" if any(k in o for o in podaci["oznake"] for k in ("DISAPPROVED", "racun:", "NOVAC")) else "INFO"
+        tekst = tekst.replace("TEST: Gloria reklame", f"{nivo}: Gloria reklame", 1)
         os.makedirs("m4", exist_ok=True)
         with open("m4/oznake.json", "w", encoding="utf-8") as f:
             json.dump(javni_izlaz(podaci), f, ensure_ascii=False, indent=1)

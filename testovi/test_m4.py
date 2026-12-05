@@ -35,8 +35,11 @@ class M4Test(unittest.TestCase):
         with mock.patch.object(m4, "sve", lazni_sve), mock.patch.object(m4, "get", lazni_get):
             tekst, podaci = m4.napravi("x", "yesterday", SADA)
         self.assertTrue(tekst.startswith("TEST:"))
-        self.assertIn("CPM 2,50", tekst)
-        self.assertIn("2,50 po razg", tekst)
+        self.assertIn("BiH: 10,00 USD, 4 poruke, 2,50 USD po poruci", tekst)
+        self.assertIn("Najjeftinije: Zene 25-45 2,50", tekst)
+        self.assertIn("Odbijene reklame: Muskarci", tekst)
+        self.assertNotIn("CPM", tekst)
+        self.assertLess(len(tekst.splitlines()), 20)
         o = " ".join(podaci["oznake"])
         self.assertIn("frekvencija 4,00", o)
         self.assertIn("Muskarci: aktivan, potrosnja 0", o)
@@ -51,7 +54,7 @@ class M4Test(unittest.TestCase):
         with mock.patch.object(m4, "sve", lambda *a: {"greska": "/x HTTP 400 nema dozvole"}), \
              mock.patch.object(m4, "get", lambda *a: {"greska": "/y HTTP 400"}):
             tekst, podaci = m4.napravi("x", "today", SADA)
-        self.assertIn("nije procitan", tekst)
+        self.assertIn("nije pročitan", tekst)
 
 
 if __name__ == "__main__":
