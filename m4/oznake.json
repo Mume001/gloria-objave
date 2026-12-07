@@ -1,12 +1,11 @@
 {
- "vrijeme": "2026-12-06T17:37+01:00",
- "period": "today",
+ "vrijeme": "2026-12-07T02:29+01:00",
+ "period": "yesterday",
  "token": "token ne istice",
  "oznake": [
-  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 1 - Paketi: aktivan, potrosnja 0 (danas do sada)",
-  "BiH reklama BiH P3 Napisite PAKET chat (BiH - P3 Napisite PA): DISAPPROVED",
+  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (jucer)",
+  "BiH reklama BiH P3 Napisite PAKET chat (BiH - P3 Napisite PA): WITH_ISSUES",
   "BiH reklama BiH_ABO_paket_3x50 (BiH - Paket 3x50): DISAPPROVED",
   "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
   "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
@@ -14,10 +13,9 @@
   "RS reklama RS_ABO_paket_3x50 (RS - Paket 3x50): WITH_ISSUES"
  ],
  "akcija": [
-  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 1 - Paketi: aktivan, potrosnja 0 (danas do sada)",
-  "BiH reklama BiH P3 Napisite PAKET chat (BiH - P3 Napisite PA): DISAPPROVED",
+  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (jucer)",
+  "BiH reklama BiH P3 Napisite PAKET chat (BiH - P3 Napisite PA): WITH_ISSUES",
   "BiH reklama BiH_ABO_paket_3x50 (BiH - Paket 3x50): DISAPPROVED",
   "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
   "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
@@ -29,9 +27,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "94749",
+    "amount_spent": "105878",
     "spend_cap": "0",
-    "balance": "7578"
+    "balance": "11310"
    },
    "novac": null,
    "ad_setovi": [
@@ -105,135 +103,133 @@
      "adset_id": "120251533826960035",
      "ad_set": "BiH - Dec - E Napisite PAKET",
      "kampanja": "BiH - Decembar - Novi kreativi",
-     "potrosnja": 7.49,
+     "potrosnja": 7.64,
      "razgovori": 1,
-     "frekvencija": 1.24245,
-     "cpm": 5.201389,
-     "ctr": 2.013889,
-     "cpc": 0.258276
+     "frekvencija": 1.244915,
+     "cpm": 5.200817,
+     "ctr": 2.042206,
+     "cpc": 0.254667
     },
     {
      "adset_id": "120251554242860035",
      "ad_set": "BiH - P1 Za nju trio",
      "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
-     "potrosnja": 12.28,
+     "potrosnja": 13.22,
      "razgovori": 2,
-     "frekvencija": 1.234738,
-     "cpm": 2.686502,
-     "ctr": 1.487639,
-     "cpc": 0.180588
+     "frekvencija": 1.220364,
+     "cpm": 2.664248,
+     "ctr": 1.471181,
+     "cpc": 0.181096
     },
     {
      "adset_id": "120251554243510035",
      "ad_set": "BiH - P2 Za njega trio",
      "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
-     "potrosnja": 13.42,
-     "razgovori": 3,
-     "frekvencija": 1.284483,
-     "cpm": 1.66791,
-     "ctr": 1.180711,
-     "cpc": 0.141263
+     "potrosnja": 20.9,
+     "razgovori": 7,
+     "frekvencija": 1.352732,
+     "cpm": 1.719174,
+     "ctr": 1.110471,
+     "cpc": 0.154815
     },
     {
      "adset_id": "120251554243600035",
      "ad_set": "BiH - P4 Bilo koji miris 50ml",
      "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
-     "potrosnja": 6.95,
+     "potrosnja": 7.17,
      "razgovori": 1,
-     "frekvencija": 1.09802,
-     "cpm": 2.05439,
-     "ctr": 1.448419,
-     "cpc": 0.141837
+     "frekvencija": 1.101657,
+     "cpm": 2.074053,
+     "ctr": 1.446341,
+     "cpc": 0.1434
     },
     {
      "adset_id": "120251554243890035",
      "ad_set": "BiH - P5 3x50 za 99 KM",
      "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
-     "potrosnja": 9.19,
-     "razgovori": 4,
-     "frekvencija": 1.217359,
-     "cpm": 2.776435,
-     "ctr": 1.450151,
-     "cpc": 0.191458
+     "potrosnja": 9.79,
+     "razgovori": 5,
+     "frekvencija": 1.193847,
+     "cpm": 2.712663,
+     "ctr": 1.468551,
+     "cpc": 0.184717
     },
     {
      "adset_id": "120251559835870035",
      "ad_set": "BiH - P6 Poklon za nju",
      "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
-     "potrosnja": 12.37,
-     "razgovori": 2,
-     "frekvencija": 1.283383,
-     "cpm": 4.138508,
-     "ctr": 1.472064,
-     "cpc": 0.281136
+     "potrosnja": 13.0,
+     "razgovori": 3,
+     "frekvencija": 1.266481,
+     "cpm": 4.076513,
+     "ctr": 1.505174,
+     "cpc": 0.270833
     },
     {
      "adset_id": "120251559836680035",
      "ad_set": "BiH - P7 Njegov zimski set",
      "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
-     "potrosnja": 11.92,
+     "potrosnja": 12.88,
      "razgovori": 3,
-     "frekvencija": 1.306771,
-     "cpm": 1.70627,
-     "ctr": 1.503006,
-     "cpc": 0.113524
+     "frekvencija": 1.305488,
+     "cpm": 1.702803,
+     "ctr": 1.493919,
+     "cpc": 0.113982
     },
     {
      "adset_id": "120251563973530035",
      "ad_set": "BiH - P8 Decembarska ponuda",
      "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
-     "potrosnja": 8.6,
+     "potrosnja": 9.3,
      "razgovori": 1,
-     "frekvencija": 1.232269,
-     "cpm": 3.778559,
-     "ctr": 1.186292,
-     "cpc": 0.318519
+     "frekvencija": 1.189831,
+     "cpm": 3.785104,
+     "ctr": 1.383801,
+     "cpc": 0.273529
+    },
+    {
+     "adset_id": "120251568937180035",
+     "ad_set": "BiH - W1 Paket 3x100 (stari pobjednik)",
+     "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
+     "potrosnja": 10.3,
+     "razgovori": 4,
+     "frekvencija": 1.130787,
+     "cpm": 1.714096,
+     "ctr": 1.481112,
+     "cpc": 0.11573
+    },
+    {
+     "adset_id": "120251568937200035",
+     "ad_set": "BiH - W2 3x50 i proba 50ml (stari jeftini)",
+     "kampanja": "BiH - Dec - Pobjednicki format (prave bocice)",
+     "potrosnja": 7.07,
+     "razgovori": 2,
+     "frekvencija": 1.141171,
+     "cpm": 2.707775,
+     "ctr": 1.378782,
+     "cpc": 0.196389
     }
    ],
    "aktivni": [
     {
-     "id": "120251563973530035",
-     "ime": "BiH - P8 Decembarska ponuda",
+     "id": "120251568937200035",
+     "ime": "BiH - W2 3x50 i proba 50ml (stari jeftini)",
      "kraj": null,
      "kampanja_kraj": null,
-     "dnevni_budzet": "1800",
+     "dnevni_budzet": "2000",
      "ukupni_budzet": "0"
     },
     {
-     "id": "120251559836680035",
-     "ime": "BiH - P7 Njegov zimski set",
+     "id": "120251568937180035",
+     "ime": "BiH - W1 Paket 3x100 (stari pobjednik)",
      "kraj": null,
      "kampanja_kraj": null,
-     "dnevni_budzet": "1500",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120251559835870035",
-     "ime": "BiH - P6 Poklon za nju",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "1500",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120251554243890035",
-     "ime": "BiH - P5 3x50 za 99 KM",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "1500",
+     "dnevni_budzet": "3000",
      "ukupni_budzet": "0"
     },
     {
      "id": "120251554243510035",
      "ime": "BiH - P2 Za njega trio",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "1800",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120251554242860035",
-     "ime": "BiH - P1 Za nju trio",
      "kraj": null,
      "kampanja_kraj": null,
      "dnevni_budzet": "1800",
@@ -254,14 +250,6 @@
      "kampanja_kraj": "2026-12-12T23:00:00+0100",
      "dnevni_budzet": null,
      "ukupni_budzet": null
-    },
-    {
-     "id": "120251386863930035",
-     "ime": "BiH - Broad Pack 1 - Paketi",
-     "kraj": "2026-12-12T23:00:00+0100",
-     "kampanja_kraj": "2026-12-12T23:00:00+0100",
-     "dnevni_budzet": null,
-     "ukupni_budzet": null
     }
    ]
   },
@@ -269,9 +257,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "65002",
+    "amount_spent": "78324",
     "spend_cap": "0",
-    "balance": "9129"
+    "balance": "13672"
    },
    "novac": null,
    "ad_setovi": [
@@ -279,34 +267,34 @@
      "adset_id": "120253109512010374",
      "ad_set": "RS - 189",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 0.45,
+     "potrosnja": 0.46,
      "razgovori": 0,
-     "frekvencija": 1.134078,
-     "cpm": 2.216749,
-     "ctr": 1.970443,
-     "cpc": 0.1125
+     "frekvencija": 1.136612,
+     "cpm": 2.211538,
+     "ctr": 1.923077,
+     "cpc": 0.115
     },
     {
      "adset_id": "120253109512350374",
      "ad_set": "RS - 274",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 7.18,
-     "razgovori": 3,
-     "frekvencija": 1.208092,
-     "cpm": 3.435407,
-     "ctr": 1.626794,
-     "cpc": 0.211176
+     "potrosnja": 12.22,
+     "razgovori": 6,
+     "frekvencija": 1.250658,
+     "cpm": 3.214098,
+     "ctr": 1.867438,
+     "cpc": 0.172113
     },
     {
      "adset_id": "120253109512380374",
      "ad_set": "RS - Paket 3x100",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 34.06,
-     "razgovori": 13,
-     "frekvencija": 1.254507,
-     "cpm": 3.375619,
-     "ctr": 2.041625,
-     "cpc": 0.16534
+     "potrosnja": 59.24,
+     "razgovori": 31,
+     "frekvencija": 1.352435,
+     "cpm": 3.276911,
+     "ctr": 2.041155,
+     "cpc": 0.160542
     },
     {
      "adset_id": "120253109512560374",
@@ -323,45 +311,45 @@
      "adset_id": "120253175696790374",
      "ad_set": "RS - Dec - A 2400 RSD po parfemu",
      "kampanja": "RS - Decembar - Novi kreativi",
-     "potrosnja": 6.4,
+     "potrosnja": 6.66,
      "razgovori": 2,
-     "frekvencija": 1.30789,
-     "cpm": 4.196721,
-     "ctr": 2.098361,
-     "cpc": 0.2
+     "frekvencija": 1.252063,
+     "cpm": 3.990413,
+     "ctr": 1.917316,
+     "cpc": 0.208125
     },
     {
      "adset_id": "120253175696810374",
      "ad_set": "RS - Dec - B Novogodisnji pokloni",
      "kampanja": "RS - Decembar - Novi kreativi",
-     "potrosnja": 3.48,
+     "potrosnja": 3.51,
      "razgovori": 0,
-     "frekvencija": 1.176471,
-     "cpm": 7.25,
-     "ctr": 2.083333,
-     "cpc": 0.348
+     "frekvencija": 1.174334,
+     "cpm": 7.237113,
+     "ctr": 2.061856,
+     "cpc": 0.351
     },
     {
      "adset_id": "120253175696830374",
      "ad_set": "RS - Dec - C Placate kad stigne",
      "kampanja": "RS - Decembar - Novi kreativi",
-     "potrosnja": 8.06,
-     "razgovori": 3,
-     "frekvencija": 1.326629,
-     "cpm": 4.887811,
-     "ctr": 2.122498,
-     "cpc": 0.230286
+     "potrosnja": 11.96,
+     "razgovori": 4,
+     "frekvencija": 1.384538,
+     "cpm": 4.364964,
+     "ctr": 2.007299,
+     "cpc": 0.217455
     },
     {
      "adset_id": "120253186315590374",
      "ad_set": "RS - Dec - D Izbor mirisa",
      "kampanja": "RS - Decembar - Novi kreativi",
-     "potrosnja": 8.31,
+     "potrosnja": 8.76,
      "razgovori": 2,
-     "frekvencija": 1.468175,
-     "cpm": 8.00578,
-     "ctr": 2.890173,
-     "cpc": 0.277
+     "frekvencija": 1.43871,
+     "cpm": 7.856502,
+     "ctr": 2.869955,
+     "cpc": 0.27375
     },
     {
      "adset_id": "120253186315890374",
@@ -378,23 +366,23 @@
      "adset_id": "120253187248850374",
      "ad_set": "RS - Dec - J Njegov novi miris",
      "kampanja": "RS - Decembar - Novi kreativi",
-     "potrosnja": 6.93,
+     "potrosnja": 7.54,
      "razgovori": 2,
-     "frekvencija": 1.349721,
-     "cpm": 5.736755,
-     "ctr": 2.400662,
-     "cpc": 0.238966
+     "frekvencija": 1.332994,
+     "cpm": 5.760122,
+     "ctr": 2.521008,
+     "cpc": 0.228485
     },
     {
      "adset_id": "120253209179680374",
      "ad_set": "RS - Paket 3x100 - kopija 2",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 16.41,
-     "razgovori": 8,
-     "frekvencija": 1.273496,
-     "cpm": 4.0369,
-     "ctr": 1.894219,
-     "cpc": 0.213117
+     "potrosnja": 22.6,
+     "razgovori": 10,
+     "frekvencija": 1.348427,
+     "cpm": 3.794493,
+     "ctr": 1.712559,
+     "cpc": 0.221569
     }
    ],
    "aktivni": [
@@ -407,35 +395,11 @@
      "ukupni_budzet": "0"
     },
     {
-     "id": "120253187248850374",
-     "ime": "RS - Dec - J Njegov novi miris",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "800",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120253186315590374",
-     "ime": "RS - Dec - D Izbor mirisa",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "950",
-     "ukupni_budzet": "0"
-    },
-    {
      "id": "120253175696830374",
      "ime": "RS - Dec - C Placate kad stigne",
      "kraj": null,
      "kampanja_kraj": null,
      "dnevni_budzet": "960",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120253175696790374",
-     "ime": "RS - Dec - A 2400 RSD po parfemu",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "800",
      "ukupni_budzet": "0"
     },
     {
