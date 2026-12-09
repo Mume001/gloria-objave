@@ -1,11 +1,11 @@
 {
- "vrijeme": "2026-12-08T20:47+01:00",
- "period": "today",
+ "vrijeme": "2026-12-09T05:21+01:00",
+ "period": "yesterday",
  "token": "token ne istice",
  "oznake": [
-  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 1 - Paketi: aktivan, potrosnja 0 (danas do sada)",
+  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 1 - Paketi: aktivan, potrosnja 0 (jucer)",
   "BiH reklama PNG Novogodisnji paket (BiH - Karusel izaber): WITH_ISSUES",
   "BiH reklama P21 2+1 GRATIS (BiH - Karusel izaber): WITH_ISSUES",
   "BiH reklama Karusel izaberi 3 (BiH - Karusel izaber): WITH_ISSUES",
@@ -19,9 +19,9 @@
   "RS reklama RS_ABO_paket_3x50 (RS - Paket 3x50): WITH_ISSUES"
  ],
  "akcija": [
-  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Broad Pack 1 - Paketi: aktivan, potrosnja 0 (danas do sada)",
+  "BiH BiH - Paket 3x50: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 2 - Proba 5: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Broad Pack 1 - Paketi: aktivan, potrosnja 0 (jucer)",
   "BiH reklama PNG Novogodisnji paket (BiH - Karusel izaber): WITH_ISSUES",
   "BiH reklama P21 2+1 GRATIS (BiH - Karusel izaber): WITH_ISSUES",
   "BiH reklama Karusel izaberi 3 (BiH - Karusel izaber): WITH_ISSUES",
@@ -39,9 +39,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "116042",
+    "amount_spent": "123868",
     "spend_cap": "0",
-    "balance": "6413"
+    "balance": "8109"
    },
    "novac": null,
    "ad_setovi": [
@@ -159,12 +159,12 @@
      "adset_id": "120251582475630035",
      "ad_set": "BiH - N11 3x50 99 KM IG Direct",
      "kampanja": "BiH - ABO Test - Dnevni",
-     "potrosnja": 7.87,
+     "potrosnja": 8.64,
      "razgovori": 1,
-     "frekvencija": 1.211624,
-     "cpm": 2.881728,
-     "ctr": 1.244965,
-     "cpc": 0.231471
+     "frekvencija": 1.201462,
+     "cpm": 2.920892,
+     "ctr": 1.217039,
+     "cpc": 0.24
     },
     {
      "adset_id": "120251582811050035",
@@ -181,34 +181,34 @@
      "adset_id": "120251582811200035",
      "ad_set": "BiH - Bestseleri IG Direct",
      "kampanja": "BiH - ABO Test - Dnevni",
-     "potrosnja": 13.26,
+     "potrosnja": 16.4,
      "razgovori": 5,
-     "frekvencija": 1.303283,
-     "cpm": 2.56927,
-     "ctr": 0.949428,
-     "cpc": 0.270612
+     "frekvencija": 1.327829,
+     "cpm": 2.518041,
+     "ctr": 0.875173,
+     "cpc": 0.287719
     },
     {
      "adset_id": "120251584114400035",
      "ad_set": "BiH - Paketi novi dizajni (2+1, Novogodišnji, Karusel)",
      "kampanja": "BiH - ABO Test - Dnevni",
-     "potrosnja": 11.99,
+     "potrosnja": 14.15,
      "razgovori": 3,
-     "frekvencija": 1.456258,
-     "cpm": 3.446393,
-     "ctr": 1.322219,
-     "cpc": 0.260652
+     "frekvencija": 1.466837,
+     "cpm": 3.515528,
+     "ctr": 1.391304,
+     "cpc": 0.252679
     },
     {
      "adset_id": "120251602459710035",
      "ad_set": "BiH - Pobjednici Messenger",
      "kampanja": "BiH - CBO Pobjednici (BiH_01, W3, P2)",
-     "potrosnja": 34.52,
+     "potrosnja": 39.07,
      "razgovori": 7,
-     "frekvencija": 1.367827,
-     "cpm": 2.14237,
-     "ctr": 1.042636,
-     "cpc": 0.205476
+     "frekvencija": 1.376575,
+     "cpm": 2.181219,
+     "ctr": 1.138901,
+     "cpc": 0.19152
     }
    ],
    "aktivni": [
@@ -221,27 +221,11 @@
      "ukupni_budzet": null
     },
     {
-     "id": "120251584114400035",
-     "ime": "BiH - Paketi novi dizajni (2+1, Novogodišnji, Karusel)",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "2000",
-     "ukupni_budzet": "0"
-    },
-    {
      "id": "120251582811200035",
      "ime": "BiH - Bestseleri IG Direct",
      "kraj": null,
      "kampanja_kraj": null,
      "dnevni_budzet": "2000",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120251582475630035",
-     "ime": "BiH - N11 3x50 99 KM IG Direct",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "1000",
      "ukupni_budzet": "0"
     },
     {
@@ -274,9 +258,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "90072",
+    "amount_spent": "100558",
     "spend_cap": "0",
-    "balance": "8958"
+    "balance": "10888"
    },
    "novac": null,
    "ad_setovi": [
@@ -295,23 +279,23 @@
      "adset_id": "120253109512350374",
      "ad_set": "RS - 274",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 5.86,
-     "razgovori": 1,
-     "frekvencija": 1.253749,
-     "cpm": 5.390984,
-     "ctr": 1.74793,
-     "cpc": 0.308421
+     "potrosnja": 6.97,
+     "razgovori": 2,
+     "frekvencija": 1.303176,
+     "cpm": 5.14771,
+     "ctr": 2.067947,
+     "cpc": 0.248929
     },
     {
      "adset_id": "120253109512380374",
      "ad_set": "RS - Paket 3x100",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 52.27,
-     "razgovori": 24,
-     "frekvencija": 1.387288,
-     "cpm": 4.378089,
-     "ctr": 2.144233,
-     "cpc": 0.20418
+     "potrosnja": 62.13,
+     "razgovori": 28,
+     "frekvencija": 1.408097,
+     "cpm": 4.465929,
+     "ctr": 2.27142,
+     "cpc": 0.196614
     },
     {
      "adset_id": "120253109512560374",
@@ -361,23 +345,23 @@
      "adset_id": "120253209179680374",
      "ad_set": "RS - Paket 3x100 - kopija 2",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 10.38,
+     "potrosnja": 13.24,
      "razgovori": 4,
-     "frekvencija": 1.321848,
-     "cpm": 6.149289,
-     "ctr": 2.962085,
-     "cpc": 0.2076
+     "frekvencija": 1.364856,
+     "cpm": 6.198502,
+     "ctr": 2.996255,
+     "cpc": 0.206875
     },
     {
      "adset_id": "120253227257960374",
      "ad_set": "RS - Bestseleri (189, 255, 166, 285)",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 20.94,
-     "razgovori": 4,
-     "frekvencija": 1.319575,
-     "cpm": 3.179472,
-     "ctr": 3.021561,
-     "cpc": 0.105226
+     "potrosnja": 22.48,
+     "razgovori": 5,
+     "frekvencija": 1.355351,
+     "cpm": 3.17559,
+     "ctr": 3.051278,
+     "cpc": 0.104074
     }
    ],
    "aktivni": [
