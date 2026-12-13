@@ -1,5 +1,5 @@
 {
- "vrijeme": "2026-12-13T00:23+01:00",
+ "vrijeme": "2026-12-14T00:10+01:00",
  "period": "yesterday",
  "token": "token ne istice",
  "oznake": [
@@ -13,8 +13,10 @@
   "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
   "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
   "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
+  "RS RS - Zima B (planine, more, : aktivan, potrosnja 0 (jucer)",
+  "RS RS - Zima A (zima, poklon, k: aktivan, potrosnja 0 (jucer)",
+  "RS reklama RS NY 2+1 - 01 - 2plus1 (RS - 2+1 - Messenger): WITH_ISSUES",
   "RS reklama RS NY 2+1 - 03 - racunica (RS - 2+1 - Messenger): DISAPPROVED",
-  "RS reklama RS NY 2+1 - 01 - 2plus1 (RS - 2+1 - Messenger): DISAPPROVED",
   "RS reklama G285 2700 (RS - Bestseleri (189): DISAPPROVED",
   "RS reklama RS_ABO_paket_3x50 (RS - Paket 3x50): WITH_ISSUES"
  ],
@@ -29,8 +31,10 @@
   "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
   "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
   "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
+  "RS RS - Zima B (planine, more, : aktivan, potrosnja 0 (jucer)",
+  "RS RS - Zima A (zima, poklon, k: aktivan, potrosnja 0 (jucer)",
+  "RS reklama RS NY 2+1 - 01 - 2plus1 (RS - 2+1 - Messenger): WITH_ISSUES",
   "RS reklama RS NY 2+1 - 03 - racunica (RS - 2+1 - Messenger): DISAPPROVED",
-  "RS reklama RS NY 2+1 - 01 - 2plus1 (RS - 2+1 - Messenger): DISAPPROVED",
   "RS reklama G285 2700 (RS - Bestseleri (189): DISAPPROVED",
   "RS reklama RS_ABO_paket_3x50 (RS - Paket 3x50): WITH_ISSUES"
  ],
@@ -39,26 +43,15 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "174027",
+    "amount_spent": "181455",
     "spend_cap": "0",
-    "balance": "10377"
+    "balance": "7421"
    },
    "novac": null,
    "ad_setovi": [
     {
-     "adset_id": "120251625781540035",
-     "ad_set": "BiH - 2+1 - Messenger + IG",
-     "kampanja": "BiH - Novogodisnja 2+1",
-     "potrosnja": 39.47,
-     "razgovori": 5,
-     "frekvencija": 1.407721,
-     "cpm": 2.552875,
-     "ctr": 0.924908,
-     "cpc": 0.276014
-    },
-    {
-     "adset_id": "120251628215520035",
-     "ad_set": "BiH - Video muski - Messenger + IG",
+     "adset_id": "120251582811200035",
+     "ad_set": "BiH - Bestseleri IG Direct",
      "kampanja": "BiH - ABO Test - Dnevni",
      "potrosnja": 0.0,
      "razgovori": 0,
@@ -68,37 +61,48 @@
      "cpc": 0.0
     },
     {
+     "adset_id": "120251625781540035",
+     "ad_set": "BiH - 2+1 - Messenger + IG",
+     "kampanja": "BiH - Novogodisnja 2+1",
+     "potrosnja": 44.54,
+     "razgovori": 12,
+     "frekvencija": 1.361572,
+     "cpm": 3.134854,
+     "ctr": 1.2317,
+     "cpc": 0.254514
+    },
+    {
      "adset_id": "120251628215630035",
      "ad_set": "BiH - Video zenski - Messenger + IG",
      "kampanja": "BiH - ABO Test - Dnevni",
-     "potrosnja": 8.87,
+     "potrosnja": 0.0,
      "razgovori": 1,
-     "frekvencija": 1.323013,
-     "cpm": 6.918877,
-     "ctr": 1.794072,
-     "cpc": 0.385652
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
     },
     {
      "adset_id": "120251628215670035",
      "ad_set": "BiH - Bestseleri - Messenger + IG",
      "kampanja": "BiH - ABO Test - Dnevni",
-     "potrosnja": 25.96,
-     "razgovori": 6,
-     "frekvencija": 1.260767,
-     "cpm": 2.436186,
-     "ctr": 1.229354,
-     "cpc": 0.198168
+     "potrosnja": 29.42,
+     "razgovori": 8,
+     "frekvencija": 1.318074,
+     "cpm": 2.027288,
+     "ctr": 1.529768,
+     "cpc": 0.132523
     },
     {
      "adset_id": "120251655645200035",
      "ad_set": "BiH - Vikend 100 KM - Messenger + IG",
      "kampanja": "BiH - Vikend akcija 3x100 ml 100 KM",
-     "potrosnja": 28.52,
-     "razgovori": 9,
-     "frekvencija": 1.472353,
-     "cpm": 3.655473,
-     "ctr": 1.576519,
-     "cpc": 0.23187
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
     }
    ],
    "aktivni": [
@@ -124,9 +128,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "159478",
+    "amount_spent": "175684",
     "spend_cap": "0",
-    "balance": "2290"
+    "balance": "13748"
    },
    "novac": null,
    "ad_setovi": [
@@ -134,12 +138,12 @@
      "adset_id": "120253109512350374",
      "ad_set": "RS - 274",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 10.36,
-     "razgovori": 1,
-     "frekvencija": 1.402544,
-     "cpm": 3.356009,
-     "ctr": 1.425332,
-     "cpc": 0.235455
+     "potrosnja": 11.35,
+     "razgovori": 4,
+     "frekvencija": 1.319192,
+     "cpm": 4.345329,
+     "ctr": 1.569678,
+     "cpc": 0.276829
     },
     {
      "adset_id": "120253109512380374",
@@ -153,84 +157,108 @@
      "cpc": 0.0
     },
     {
-     "adset_id": "120253209179680374",
-     "ad_set": "RS - Paket 3x100 - kopija 2",
+     "adset_id": "120253227257960374",
+     "ad_set": "RS - Bestseleri (189, 255, 166, 285)",
      "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 18.5,
+     "razgovori": 9,
+     "frekvencija": 1.256815,
+     "cpm": 2.63984,
+     "ctr": 2.111872,
+     "cpc": 0.125
+    },
+    {
+     "adset_id": "120253260052390374",
+     "ad_set": "RS - Video muski - Messenger + IG",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 18.59,
+     "razgovori": 7,
+     "frekvencija": 1.306122,
+     "cpm": 7.850507,
+     "ctr": 2.364865,
+     "cpc": 0.331964
+    },
+    {
+     "adset_id": "120253260052710374",
+     "ad_set": "RS - Video zenski - Messenger + IG",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 33.77,
+     "razgovori": 15,
+     "frekvencija": 1.43783,
+     "cpm": 8.272905,
+     "ctr": 2.768251,
+     "cpc": 0.29885
+    },
+    {
+     "adset_id": "120253260052760374",
+     "ad_set": "RS - Paket 3x100 - Messenger + IG",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 49.0,
+     "razgovori": 20,
+     "frekvencija": 1.335224,
+     "cpm": 4.72973,
+     "ctr": 2.38417,
+     "cpc": 0.198381
+    },
+    {
+     "adset_id": "120253273187920374",
+     "ad_set": "RS - 2+1 - Messenger + IG (ABO)",
+     "kampanja": "RS - ABO Test - Dnevni",
+     "potrosnja": 16.43,
+     "razgovori": 6,
+     "frekvencija": 1.270367,
+     "cpm": 5.789288,
+     "ctr": 2.501762,
+     "cpc": 0.231408
+    },
+    {
+     "adset_id": "120253301106780374",
+     "ad_set": "RS - Kviz mirisa - Messenger + IG",
+     "kampanja": "RS - Kviz mirisa (Koji je vas broj)",
      "potrosnja": 0.0,
-     "razgovori": 0,
+     "razgovori": 1,
      "frekvencija": 0.0,
      "cpm": 0.0,
      "ctr": 0.0,
      "cpc": 0.0
     },
     {
-     "adset_id": "120253227257960374",
-     "ad_set": "RS - Bestseleri (189, 255, 166, 285)",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 18.12,
-     "razgovori": 8,
-     "frekvencija": 1.295389,
-     "cpm": 2.539594,
-     "ctr": 2.186405,
-     "cpc": 0.116154
-    },
-    {
-     "adset_id": "120253260052390374",
-     "ad_set": "RS - Video muski - Messenger + IG",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 33.45,
-     "razgovori": 7,
-     "frekvencija": 1.349596,
-     "cpm": 8.69961,
-     "ctr": 2.938882,
-     "cpc": 0.296018
-    },
-    {
-     "adset_id": "120253260052710374",
-     "ad_set": "RS - Video zenski - Messenger + IG",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 30.5,
-     "razgovori": 7,
-     "frekvencija": 1.401917,
-     "cpm": 7.448107,
-     "ctr": 2.515263,
-     "cpc": 0.296117
-    },
-    {
-     "adset_id": "120253260052760374",
-     "ad_set": "RS - Paket 3x100 - Messenger + IG",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 40.73,
-     "razgovori": 16,
-     "frekvencija": 1.327458,
-     "cpm": 4.160368,
-     "ctr": 1.675179,
-     "cpc": 0.248354
-    },
-    {
-     "adset_id": "120253273187920374",
-     "ad_set": "RS - 2+1 - Messenger + IG (ABO)",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 26.66,
-     "razgovori": 8,
-     "frekvencija": 1.392526,
-     "cpm": 6.114679,
-     "ctr": 1.949541,
-     "cpc": 0.313647
-    },
-    {
-     "adset_id": "120253301106780374",
-     "ad_set": "RS - Kviz mirisa - Messenger + IG",
-     "kampanja": "RS - Kviz mirisa (Koji je vas broj)",
-     "potrosnja": 4.78,
-     "razgovori": 30,
-     "frekvencija": 1.132701,
-     "cpm": 3.333333,
-     "ctr": 6.415621,
-     "cpc": 0.051957
+     "adset_id": "120253307854160374",
+     "ad_set": "RS - Paket 3x100 nove slike - Messenger + IG",
+     "kampanja": "RS - Paket 3x100 nove slike (13.12.)",
+     "potrosnja": 13.54,
+     "razgovori": 6,
+     "frekvencija": 1.387535,
+     "cpm": 3.898647,
+     "ctr": 2.101929,
+     "cpc": 0.185479
     }
    ],
    "aktivni": [
+    {
+     "id": "120253311989770374",
+     "ime": "RS - Zima B (planine, more, pustinja, dina) - Messenger + IG",
+     "kraj": "2026-12-23T23:59:00+0100",
+     "kampanja_kraj": "2026-12-23T23:59:00+0100",
+     "dnevni_budzet": null,
+     "ukupni_budzet": null
+    },
+    {
+     "id": "120253311989650374",
+     "ime": "RS - Zima A (zima, poklon, koraci, usteda) - Messenger + IG",
+     "kraj": "2026-12-23T23:59:00+0100",
+     "kampanja_kraj": "2026-12-23T23:59:00+0100",
+     "dnevni_budzet": null,
+     "ukupni_budzet": null
+    },
+    {
+     "id": "120253307854160374",
+     "ime": "RS - Paket 3x100 nove slike - Messenger + IG",
+     "kraj": null,
+     "kampanja_kraj": null,
+     "dnevni_budzet": "1000",
+     "ukupni_budzet": "0"
+    },
     {
      "id": "120253273187920374",
      "ime": "RS - 2+1 - Messenger + IG (ABO)",
@@ -244,7 +272,7 @@
      "ime": "RS - Paket 3x100 - Messenger + IG",
      "kraj": null,
      "kampanja_kraj": null,
-     "dnevni_budzet": "4600",
+     "dnevni_budzet": "3000",
      "ukupni_budzet": "0"
     },
     {
@@ -252,7 +280,7 @@
      "ime": "RS - Video zenski - Messenger + IG",
      "kraj": null,
      "kampanja_kraj": null,
-     "dnevni_budzet": "3000",
+     "dnevni_budzet": "2000",
      "ukupni_budzet": "0"
     },
     {
@@ -261,22 +289,6 @@
      "kraj": null,
      "kampanja_kraj": null,
      "dnevni_budzet": "3000",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120253227257960374",
-     "ime": "RS - Bestseleri (189, 255, 166, 285)",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "1800",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120253109512350374",
-     "ime": "RS - 274",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "1000",
      "ukupni_budzet": "0"
     }
    ]
