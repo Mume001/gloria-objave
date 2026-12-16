@@ -1,5 +1,5 @@
 {
- "vrijeme": "2026-12-15T05:04+01:00",
+ "vrijeme": "2026-12-16T04:13+01:00",
  "period": "yesterday",
  "token": "token ne istice",
  "oznake": [
@@ -27,7 +27,6 @@
   "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
   "RS RS - 2+1 - Messenger + IG (A: aktivan, potrosnja 0 (jucer)",
   "RS RS - Video muski - Messenger: aktivan, potrosnja 0 (jucer)",
-  "RS reklama Zima 05 - dina luksuz (RS - Zima B (planine): DISAPPROVED",
   "RS reklama Zima 02 - planine muski (RS - Zima B (planine): DISAPPROVED",
   "RS reklama Zima 01 - zimska noc (RS - Zima A (zima, p): DISAPPROVED",
   "RS reklama RS NY 2+1 - 01 - 2plus1 (RS - 2+1 - Messenger): WITH_ISSUES",
@@ -60,7 +59,6 @@
   "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
   "RS RS - 2+1 - Messenger + IG (A: aktivan, potrosnja 0 (jucer)",
   "RS RS - Video muski - Messenger: aktivan, potrosnja 0 (jucer)",
-  "RS reklama Zima 05 - dina luksuz (RS - Zima B (planine): DISAPPROVED",
   "RS reklama Zima 02 - planine muski (RS - Zima B (planine): DISAPPROVED",
   "RS reklama Zima 01 - zimska noc (RS - Zima A (zima, p): DISAPPROVED",
   "RS reklama RS NY 2+1 - 01 - 2plus1 (RS - 2+1 - Messenger): WITH_ISSUES",
@@ -73,55 +71,44 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "196592",
+    "amount_spent": "209881",
     "spend_cap": "0",
-    "balance": "15280"
+    "balance": "13414"
    },
    "novac": null,
    "ad_setovi": [
     {
-     "adset_id": "120251582811050035",
-     "ad_set": "BiH - Bestseleri (189, 255, 166, 285)",
-     "kampanja": "BiH - ABO Test - Dnevni",
-     "potrosnja": 0.0,
-     "razgovori": 1,
-     "frekvencija": 0.0,
-     "cpm": 0.0,
-     "ctr": 0.0,
-     "cpc": 0.0
-    },
-    {
-     "adset_id": "120251602459710035",
-     "ad_set": "BiH - Pobjednici Messenger",
-     "kampanja": "BiH - CBO Pobjednici (BiH_01, W3, P2)",
-     "potrosnja": 0.0,
-     "razgovori": 1,
-     "frekvencija": 0.0,
-     "cpm": 0.0,
-     "ctr": 0.0,
-     "cpc": 0.0
-    },
-    {
      "adset_id": "120251625781540035",
      "ad_set": "BiH - 2+1 - Messenger + IG",
      "kampanja": "BiH - Novogodisnja 2+1",
-     "potrosnja": 35.4,
-     "razgovori": 10,
-     "frekvencija": 1.300825,
-     "cpm": 3.075319,
-     "ctr": 1.016419,
-     "cpc": 0.302564
+     "potrosnja": 34.86,
+     "razgovori": 7,
+     "frekvencija": 1.439882,
+     "cpm": 4.212689,
+     "ctr": 1.196375,
+     "cpc": 0.352121
+    },
+    {
+     "adset_id": "120251628215520035",
+     "ad_set": "BiH - Video muski - Messenger + IG",
+     "kampanja": "BiH - ABO Test - Dnevni",
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
     },
     {
      "adset_id": "120251628215670035",
      "ad_set": "BiH - Bestseleri - Messenger + IG",
      "kampanja": "BiH - ABO Test - Dnevni",
-     "potrosnja": 18.7,
-     "razgovori": 8,
-     "frekvencija": 1.213402,
-     "cpm": 2.325871,
-     "ctr": 1.554726,
-     "cpc": 0.1496
+     "potrosnja": 22.79,
+     "razgovori": 3,
+     "frekvencija": 1.39899,
+     "cpm": 4.113718,
+     "ctr": 1.606498,
+     "cpc": 0.256067
     },
     {
      "adset_id": "120251655645200035",
@@ -138,23 +125,23 @@
      "adset_id": "120251684463790035",
      "ad_set": "BiH - Zima A (zima, poklon, koraci, snijeg, usteda) - FB Messenger",
      "kampanja": "BiH - Zima paket 3x100 (do 23.12.) - Lifetime",
-     "potrosnja": 16.07,
-     "razgovori": 1,
-     "frekvencija": 1.229781,
-     "cpm": 2.469269,
-     "ctr": 1.720959,
-     "cpc": 0.143482
+     "potrosnja": 19.84,
+     "razgovori": 8,
+     "frekvencija": 1.262944,
+     "cpm": 3.748347,
+     "ctr": 2.134895,
+     "cpc": 0.175575
     },
     {
      "adset_id": "120251684463830035",
      "ad_set": "BiH - Zima B (planine, more, pustinja, dina) - FB Messenger",
      "kampanja": "BiH - Zima paket 3x100 (do 23.12.) - Lifetime",
-     "potrosnja": 80.39,
-     "razgovori": 25,
-     "frekvencija": 1.489683,
-     "cpm": 2.031949,
-     "ctr": 1.296666,
-     "cpc": 0.156706
+     "potrosnja": 54.45,
+     "razgovori": 17,
+     "frekvencija": 1.408696,
+     "cpm": 2.471405,
+     "ctr": 1.54321,
+     "cpc": 0.160147
     }
    ],
    "aktivni": [
@@ -196,15 +183,15 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "187212",
+    "amount_spent": "201867",
     "spend_cap": "0",
-    "balance": "12010"
+    "balance": "14969"
    },
    "novac": null,
    "ad_setovi": [
     {
-     "adset_id": "120253109512350374",
-     "ad_set": "RS - 274",
+     "adset_id": "120253109512380374",
+     "ad_set": "RS - Paket 3x100",
      "kampanja": "RS - ABO Test - Dnevni",
      "potrosnja": 0.0,
      "razgovori": 0,
@@ -214,19 +201,8 @@
      "cpc": 0.0
     },
     {
-     "adset_id": "120253109512380374",
-     "ad_set": "RS - Paket 3x100",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 0.0,
-     "razgovori": 2,
-     "frekvencija": 0.0,
-     "cpm": 0.0,
-     "ctr": 0.0,
-     "cpc": 0.0
-    },
-    {
-     "adset_id": "120253227257960374",
-     "ad_set": "RS - Bestseleri (189, 255, 166, 285)",
+     "adset_id": "120253260052390374",
+     "ad_set": "RS - Video muski - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
      "potrosnja": 0.0,
      "razgovori": 0,
@@ -239,23 +215,23 @@
      "adset_id": "120253260052710374",
      "ad_set": "RS - Video zenski - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 19.39,
-     "razgovori": 8,
-     "frekvencija": 1.361589,
-     "cpm": 9.430934,
-     "ctr": 3.501946,
-     "cpc": 0.269306
+     "potrosnja": 23.32,
+     "razgovori": 4,
+     "frekvencija": 1.388383,
+     "cpm": 9.565217,
+     "ctr": 3.035275,
+     "cpc": 0.315135
     },
     {
      "adset_id": "120253260052760374",
      "ad_set": "RS - Paket 3x100 - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 28.27,
-     "razgovori": 15,
-     "frekvencija": 1.243608,
-     "cpm": 5.284112,
-     "ctr": 2.934579,
-     "cpc": 0.180064
+     "potrosnja": 28.24,
+     "razgovori": 12,
+     "frekvencija": 1.304807,
+     "cpm": 7.379148,
+     "ctr": 2.795924,
+     "cpc": 0.263925
     },
     {
      "adset_id": "120253273187920374",
@@ -269,48 +245,37 @@
      "cpc": 0.0
     },
     {
-     "adset_id": "120253301106780374",
-     "ad_set": "RS - Kviz mirisa - Messenger + IG",
-     "kampanja": "RS - Kviz mirisa (Koji je vas broj)",
-     "potrosnja": 0.0,
-     "razgovori": 0,
-     "frekvencija": 0.0,
-     "cpm": 0.0,
-     "ctr": 0.0,
-     "cpc": 0.0
-    },
-    {
      "adset_id": "120253307854160374",
      "ad_set": "RS - Paket 3x100 nove slike - Messenger + IG",
      "kampanja": "RS - Paket 3x100 nove slike (13.12.)",
-     "potrosnja": 10.88,
-     "razgovori": 7,
-     "frekvencija": 1.31201,
-     "cpm": 5.0046,
-     "ctr": 1.931923,
-     "cpc": 0.259048
+     "potrosnja": 5.89,
+     "razgovori": 2,
+     "frekvencija": 1.176817,
+     "cpm": 4.916528,
+     "ctr": 1.419032,
+     "cpc": 0.346471
     },
     {
      "adset_id": "120253311989650374",
      "ad_set": "RS - Zima A (zima, poklon, koraci, usteda) - Messenger + IG",
      "kampanja": "RS - Zima paket 3x100 (14. do 23.12.) - Lifetime",
-     "potrosnja": 32.95,
-     "razgovori": 11,
-     "frekvencija": 1.415656,
-     "cpm": 4.150397,
-     "ctr": 1.964983,
-     "cpc": 0.211218
+     "potrosnja": 41.36,
+     "razgovori": 16,
+     "frekvencija": 1.499913,
+     "cpm": 4.804833,
+     "ctr": 2.172398,
+     "cpc": 0.221176
     },
     {
      "adset_id": "120253311989770374",
      "ad_set": "RS - Zima B (planine, more, pustinja, dina) - Messenger + IG",
      "kampanja": "RS - Zima paket 3x100 (14. do 23.12.) - Lifetime",
-     "potrosnja": 21.52,
-     "razgovori": 11,
-     "frekvencija": 1.335129,
-     "cpm": 3.774776,
-     "ctr": 2.350465,
-     "cpc": 0.160597
+     "potrosnja": 46.97,
+     "razgovori": 19,
+     "frekvencija": 1.447224,
+     "cpm": 4.561523,
+     "ctr": 2.330776,
+     "cpc": 0.195708
     }
    ],
    "aktivni": [
