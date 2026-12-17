@@ -34,10 +34,10 @@ class M4Test(unittest.TestCase):
     def test_poruka_i_oznake(self):
         with mock.patch.object(m4, "sve", lazni_sve), mock.patch.object(m4, "get", lazni_get):
             tekst, podaci = m4.napravi("x", "yesterday", SADA)
-        self.assertTrue(tekst.startswith("TEST:"))
-        self.assertIn("BiH: 10,00 USD, 4 poruke, 2,50 USD po poruci", tekst)
-        self.assertIn("Najjeftinije: Zene 25-45 2,50", tekst)
-        self.assertIn("Odbijene reklame: Muskarci", tekst)
+        self.assertTrue(tekst.startswith("📊"))
+        self.assertIn("BiH      10,0$    4   2,50", tekst)
+        self.assertIn("Najbolje: Zene 25-45 (BiH) 2,50", tekst)
+        self.assertIn("Odbijene u aktivnim: BiH 1", tekst)
         self.assertNotIn("CPM", tekst)
         self.assertLess(len(tekst.splitlines()), 20)
         o = " ".join(podaci["oznake"])

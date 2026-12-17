@@ -152,54 +152,89 @@ def kratko(ime):
     return ime[:26]
 
 
+KM_EUR = 1.95583   # fiksni kurs KM
+RSD_EUR = 117.2    # NBS kurs se drži oko 117,2 (procjena)
+
+
+def kurs_usd_eur():
+    """USD u EUR (ECB preko frankfurter.app). Greška -> 0.95 (procjena)."""
+    try:
+        with urllib.request.urlopen("https://api.frankfurter.app/latest?from=USD&to=EUR", timeout=15) as r:
+            return float(json.load(r)["rates"]["EUR"])
+    except Exception:
+        return 0.95
+
+
+def _h(x):
+    return str(x).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def km1(x):
+    return f"{x:.1f}".replace(".", ",")
+
+
+def _cijelo(x):
+    return f"{x:,.0f}".replace(",", ".")
+
+
 def poruka(podaci, narudzbe_sve, sada, nivo="TEST"):
-    """Kratka Telegram poruka za Mumu (5.12.2026, Mume: stara je bila nečitljiva).
-    Samo ono što treba: po zemlji potrošnja, poruke, cijena po poruci, narudžbe, šta je dobro, šta je skupo, šta je odbijeno."""
+    """17.12.2026 (Mume): tabela + 4 do 5 kratkih redova. Samo potrošnja, poruke, narudžbe, promet i šta je dobro ili loše."""
     naslov = "jučer" if podaci["period"] == "yesterday" else "danas do sada"
-    t = [f"{nivo}: Gloria reklame {sada.day}.{sada.month}. u {sada:%H:%M} ({naslov})"]
+    dan = sada - timedelta(days=1) if podaci["period"] == "yesterday" else sada
+    usd_eur = podaci.get("usd_eur", 0.95)
+    redovi, promet, po_nar, sve_ins, odb_br = [], [], [], [], []
+    uk_t = uk_r = uk_n = 0
+    eur_promet = 0.0
+    citano = True
     for zemlja, r in podaci["racuni"].items():
-        ins = [x for x in r.get("insights", []) if x["potrosnja"] > 0]
-        uk = sum(x["potrosnja"] for x in ins)
-        ukr = sum(x["razgovori"] for x in ins)
-        t.append("")
-        t.append(f"{zemlja}: {km(uk)} USD, {ukr} {poruka_rijec(ukr)}, "
-                 + (f"{km(uk / ukr)} USD po poruci" if ukr else "nema poruka"))
-        nz = narudzbe_sve.get(zemlja)
-        if nz and "greska" not in nz:
-            n = nz["dan"]
-            t.append(f"Narudžbe: {n} ({km(nz['promet_dan'])} {nz['valuta']})"
-                     + (f", {km(uk / n)} USD po narudžbi" if n else ""))
-        elif nz:
-            t.append("Narudžbe: Sheet nije pročitan")
-        dobri = sorted([x for x in ins if x["razgovori"]], key=lambda x: x["po_razgovoru"])
-        jeftini = [x for x in dobri if x["po_razgovoru"] < 4][:3]
-        if jeftini:
-            t.append("Najjeftinije: " + ", ".join(f"{kratko(x['ad_set'])} {km(x['po_razgovoru'])}" for x in jeftini))
-        skupi = [x for x in dobri if x["po_razgovoru"] >= 4]
-        skupi += [x for x in ins if not x["razgovori"] and x["potrosnja"] >= 4]
-        if skupi:
-            t.append("Skupo (4 USD ili više po poruci): " + ", ".join(
-                f"{kratko(x['ad_set'])} " + (km(x["po_razgovoru"]) if x["razgovori"] else f"{km(x['potrosnja'])} USD bez poruke")
-                for x in skupi))
-        odb = [o for o in r.get("odbijene", []) if o.get("effective_status") == "DISAPPROVED"]
+        ins = [dict(x, zemlja=zemlja) for x in r.get("insights", []) if x["potrosnja"] > 0]
+        sve_ins += ins
+        t = sum(x["potrosnja"] for x in ins)
+        rz = sum(x["razgovori"] for x in ins)
+        nz = narudzbe_sve.get(zemlja) or {}
+        n = nz.get("dan") if "greska" not in nz else None
+        if n is None:
+            citano = False
+        uk_t += t; uk_r += rz; uk_n += n or 0
+        cp = km(t / rz) if rz else "-"
+        redovi.append(f"{zemlja:<6}{km1(t) + '$':>8}{rz:>5}{cp:>7}{(n if n is not None else '?'):>5}")
+        if n:
+            p = nz["promet_dan"]
+            promet.append(f"{zemlja} {_cijelo(p)} {nz['valuta']}")
+            eur_promet += p / (KM_EUR if nz["valuta"] == "KM" else RSD_EUR)
+            po_nar.append(f"{zemlja} {t / n:.0f} $")
+        aktivni = {a.get("name") for a in r.get("aktivni", [])}
+        odb = [o for o in r.get("odbijene", []) if o.get("effective_status") == "DISAPPROVED"
+               and (o.get("adset") or {}).get("name") in aktivni]
         if odb:
-            t.append("Odbijene reklame: " + ", ".join(kratko((o.get("adset") or {}).get("name", "") or o.get("name", ""))
-                                                      for o in odb))
-        rac = r.get("racun", {})
-        if "greska" in rac:
-            t.append("Račun: nije pročitan")
-        elif rac.get("account_status") not in (1, None):
-            t.append(f"Račun: {STATUS_RACUNA.get(rac.get('account_status'), rac.get('account_status'))}")
+            odb_br.append(f"{zemlja} {len(odb)}")
+    cp = km(uk_t / uk_r) if uk_r else "-"
+    t = [f"📊 <b>Gloria reklame {dan.day}.{dan.month}.</b> ({naslov})", "<pre>",
+         f"{'':<6}{'Troš.':>8}{'Por.':>5}{'$/por':>7}{'Nar.':>5}", *redovi,
+         f"{'Ukupno':<6}{km1(uk_t) + '$':>8}{uk_r:>5}{cp:>7}{uk_n:>5}", "</pre>"]
+    if promet:
+        t.append(f"💰 Promet: {' · '.join(promet)} = <b>{_cijelo(eur_promet)} €</b>")
+    t.append(f"💸 Reklame: {_cijelo(uk_t * usd_eur)} €" + (f" · po narudžbi {' · '.join(po_nar)}" if po_nar else ""))
+    dobri = sorted([x for x in sve_ins if x["razgovori"]], key=lambda x: x["po_razgovoru"])
+    if dobri:
+        b = dobri[0]
+        t.append(f"✅ Najbolje: {_h(kratko(b['ad_set']))} ({b['zemlja']}) {km(b['po_razgovoru'])} $/por")
+    losi = [x for x in sve_ins if not x["razgovori"] and x["potrosnja"] >= 4] + \
+           [x for x in dobri[1:] if x["po_razgovoru"] >= 4]
+    if losi:
+        l = max(losi, key=lambda x: (x["po_razgovoru"] or 99, x["potrosnja"]))
+        t.append(f"❌ Najslabije: {_h(kratko(l['ad_set']))} ({l['zemlja']}) "
+                 + (f"{km(l['po_razgovoru'])} $/por" if l["razgovori"] else f"{km(l['potrosnja'])} $ bez poruke"))
+    if odb_br:
+        t.append(f"⚠️ Odbijene u aktivnim: {', '.join(odb_br)}")
+    for zemlja, r in podaci["racuni"].items():
         nov = r.get("novac")
-        if nov:
-            t.append(f"Novac: ostalo {km(nov['ostalo_usd'])} USD"
-                     + (f", oko {km(nov['dana'])} dana" if nov["dana"] is not None else ""))
-    greske = [o for o in podaci["oznake"] if "nije procitan" in o and "Sheet" not in o]
-    if greske:
-        t.append("")
-        t.append("Nije pročitano: " + "; ".join(g[:60] for g in greske))
-    if podaci.get("token") and "ne istice" not in podaci["token"]:
-        t.append(f"Meta {podaci['token']}.")
+        if nov and nov["dana"] is not None and nov["dana"] < 2:
+            t.append(f"⚠️ {zemlja} novac: ostalo {km(nov['ostalo_usd'])} $")
+        if "greska" in r.get("racun", {}):
+            t.append(f"⚠️ {zemlja} račun nije pročitan")
+    if not citano:
+        t.append("⚠️ Narudžbe nisu pročitane (?)")
     return "\n".join(t)
 
 
@@ -274,6 +309,7 @@ def napravi(token, period, sada):
                 oznake.append(f"{zemlja} dio nije procitan: {g[:90]}")
     tok = rok_tokena(token)
     podaci["oznake"], podaci["token"] = oznake, tok
+    podaci["usd_eur"] = kurs_usd_eur()
     return poruka(podaci, narudzbe_sve, sada), podaci
 
 
@@ -319,7 +355,8 @@ def telegram(tekst):
     if not tok or not cid:
         print("nema TELEGRAM_TOKEN ili TELEGRAM_CHAT_ID, poruka nije poslana")
         return False
-    data = urllib.parse.urlencode({"chat_id": cid, "text": tekst[:4000], "disable_web_page_preview": "true"}).encode()
+    data = urllib.parse.urlencode({"chat_id": cid, "text": tekst[:4000], "parse_mode": "HTML",
+                                   "disable_web_page_preview": "true"}).encode()
     with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=30) as r:
         return bool(json.load(r).get("ok"))
 
@@ -354,7 +391,6 @@ def main(argv):
     tekst = tekst.replace("–", " do ").replace("—", ", ")
     if pravi:
         nivo = "UPOZORENJE" if any(k in o for o in podaci["oznake"] for k in ("DISAPPROVED", "racun:", "NOVAC")) else "INFO"
-        tekst = tekst.replace("TEST: Gloria reklame", f"{nivo}: Gloria reklame", 1)
         os.makedirs("m4", exist_ok=True)
         with open("m4/oznake.json", "w", encoding="utf-8") as f:
             json.dump(javni_izlaz(podaci), f, ensure_ascii=False, indent=1)
