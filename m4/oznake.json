@@ -1,5 +1,5 @@
 {
- "vrijeme": "2026-12-17T02:06+01:00",
+ "vrijeme": "2026-12-17T02:28+01:00",
  "period": "yesterday",
  "token": "token ne istice",
  "oznake": [
@@ -83,9 +83,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "218838",
+    "amount_spent": "218841",
     "spend_cap": "0",
-    "balance": "9020"
+    "balance": "9025"
    },
    "novac": null,
    "ad_setovi": [
@@ -137,12 +137,12 @@
      "adset_id": "120251684463830035",
      "ad_set": "BiH - Zima B (planine, more, pustinja, dina) - FB Messenger",
      "kampanja": "BiH - Zima paket 3x100 (do 23.12.) - Lifetime",
-     "potrosnja": 43.47,
+     "potrosnja": 43.5,
      "razgovori": 13,
-     "frekvencija": 1.35168,
-     "cpm": 3.010388,
-     "ctr": 1.419668,
-     "cpc": 0.212049
+     "frekvencija": 1.351961,
+     "cpm": 3.01184,
+     "ctr": 1.419373,
+     "cpc": 0.212195
     },
     {
      "adset_id": "120251721757550035",
@@ -187,9 +187,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "213265",
+    "amount_spent": "213266",
     "spend_cap": "0",
-    "balance": "11771"
+    "balance": "11787"
    },
    "novac": null,
    "ad_setovi": [
@@ -230,12 +230,12 @@
      "adset_id": "120253260052760374",
      "ad_set": "RS - Paket 3x100 - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 30.54,
+     "potrosnja": 30.55,
      "razgovori": 11,
-     "frekvencija": 1.353528,
-     "cpm": 8.041074,
-     "ctr": 2.896261,
-     "cpc": 0.277636
+     "frekvencija": 1.353885,
+     "cpm": 8.04159,
+     "ctr": 2.921822,
+     "cpc": 0.275225
     },
     {
      "adset_id": "120253273187920374",
@@ -287,9 +287,9 @@
      "kampanja": "RS - Zima paket 3x100 (14. do 23.12.) - Lifetime",
      "potrosnja": 22.89,
      "razgovori": 9,
-     "frekvencija": 1.370955,
-     "cpm": 6.588946,
-     "ctr": 2.533103,
+     "frekvencija": 1.37135,
+     "cpm": 6.58705,
+     "ctr": 2.532374,
      "cpc": 0.260114
     },
     {
@@ -298,9 +298,9 @@
      "kampanja": "RS - ABO Test - Dnevni",
      "potrosnja": 30.82,
      "razgovori": 23,
-     "frekvencija": 1.434655,
-     "cpm": 4.196623,
-     "ctr": 2.382898,
+     "frekvencija": 1.434851,
+     "cpm": 4.196052,
+     "ctr": 2.382573,
      "cpc": 0.176114
     }
    ],
