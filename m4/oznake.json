@@ -1,5 +1,5 @@
 {
- "vrijeme": "2026-12-20T14:48+01:00",
+ "vrijeme": "2026-12-20T23:52+01:00",
  "period": "today",
  "token": "token ne istice",
  "oznake": [
@@ -93,9 +93,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "242248",
+    "amount_spent": "242257",
     "spend_cap": "0",
-    "balance": "3825"
+    "balance": "5789"
    },
    "novac": null,
    "ad_setovi": [
@@ -103,23 +103,23 @@
      "adset_id": "120251684463830035",
      "ad_set": "BiH - Zima B (planine, more, pustinja, dina) - FB Messenger",
      "kampanja": "BiH - Zima paket 3x100 (do 23.12.) - Lifetime",
-     "potrosnja": 19.19,
+     "potrosnja": 20.77,
      "razgovori": 4,
-     "frekvencija": 1.133681,
-     "cpm": 2.594997,
-     "ctr": 1.487492,
-     "cpc": 0.174455
+     "frekvencija": 1.140081,
+     "cpm": 2.622806,
+     "ctr": 1.540599,
+     "cpc": 0.170246
     },
     {
      "adset_id": "120251721757550035",
      "ad_set": "BiH - Novi dizajn 16.12. - FB Messenger",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 18.91,
-     "razgovori": 33,
-     "frekvencija": 1.241229,
-     "cpm": 1.799753,
-     "ctr": 2.122395,
-     "cpc": 0.084798
+     "potrosnja": 36.73,
+     "razgovori": 59,
+     "frekvencija": 1.360877,
+     "cpm": 1.569457,
+     "ctr": 1.871555,
+     "cpc": 0.083858
     }
    ],
    "aktivni": [
@@ -153,9 +153,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "239572",
+    "amount_spent": "239578",
     "spend_cap": "0",
-    "balance": "4242"
+    "balance": "9281"
    },
    "novac": null,
    "ad_setovi": [
@@ -163,34 +163,34 @@
      "adset_id": "120253260052760374",
      "ad_set": "RS - Paket 3x100 - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 16.11,
-     "razgovori": 13,
-     "frekvencija": 1.343657,
-     "cpm": 7.140957,
-     "ctr": 3.634752,
-     "cpc": 0.196463
+     "potrosnja": 33.9,
+     "razgovori": 25,
+     "frekvencija": 1.427512,
+     "cpm": 5.681247,
+     "ctr": 2.899279,
+     "cpc": 0.195954
     },
     {
      "adset_id": "120253307854160374",
      "ad_set": "RS - Paket 3x100 nove slike - Messenger + IG",
      "kampanja": "RS - Paket 3x100 nove slike (13.12.)",
-     "potrosnja": 6.74,
-     "razgovori": 4,
-     "frekvencija": 1.207401,
-     "cpm": 4.803991,
-     "ctr": 3.136137,
-     "cpc": 0.153182
+     "potrosnja": 15.12,
+     "razgovori": 9,
+     "frekvencija": 1.237436,
+     "cpm": 4.449676,
+     "ctr": 3.060624,
+     "cpc": 0.145385
     },
     {
      "adset_id": "120253346294590374",
      "ad_set": "RS - Novi dizajn 16.12. - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 19.8,
-     "razgovori": 35,
-     "frekvencija": 1.370931,
-     "cpm": 3.644395,
-     "ctr": 3.036996,
-     "cpc": 0.12
+     "potrosnja": 43.74,
+     "razgovori": 91,
+     "frekvencija": 1.42124,
+     "cpm": 3.216886,
+     "ctr": 2.956535,
+     "cpc": 0.108806
     }
    ],
    "aktivni": [
