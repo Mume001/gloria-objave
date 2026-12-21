@@ -1,24 +1,23 @@
-# Izvjestaj reklama 20.12.2026 22:53 (Sarajevo)
+# Izvjestaj reklama 21.12.2026 18:08 (Sarajevo)
 
-## BiH jucer: 71.37 USD, 43 razgovora, 1.66 USD po razgovoru
-- BiH - Zima B (planine, more, pustinja, dina) - FB Messenger (BiH - Zima paket 3x100 (do 23.12.) - Lifetime): 48.57 USD, 19 razgovora, 2.56
-- BiH - Novi dizajn 16.12. - FB Messenger (BiH - Novi dizajn 16.12. - Dnevni): 22.80 USD, 22 razgovora, 1.04
-- BiH - Bestseleri - Messenger + IG (BiH - ABO Test - Dnevni): 0.00 USD, 1 razgovora, 0.00
-- BiH - Zima A (zima, poklon, koraci, snijeg, usteda) - FB Messenger (BiH - Zima paket 3x100 (do 23.12.) - Lifetime): 0.00 USD, 1 razgovora, 0.00
+## BiH jucer: 58.17 USD, 63 razgovora, 0.92 USD po razgovoru
+- BiH - Novi dizajn 16.12. - FB Messenger (BiH - Novi dizajn 16.12. - Dnevni): 37.39 USD, 59 razgovora, 0.63
+- BiH - Zima B (planine, more, pustinja, dina) - FB Messenger (BiH - Zima paket 3x100 (do 23.12.) - Lifetime): 20.78 USD, 4 razgovora, 5.20
 
-## BiH danas do sada: 56.41 USD, 63 razgovora, 0.90 USD po razgovoru
-- BiH - Novi dizajn 16.12. - FB Messenger (BiH - Novi dizajn 16.12. - Dnevni): 35.73 USD, 59 razgovora, 0.61
-- BiH - Zima B (planine, more, pustinja, dina) - FB Messenger (BiH - Zima paket 3x100 (do 23.12.) - Lifetime): 20.68 USD, 4 razgovora, 5.17
+## BiH danas do sada: 26.81 USD, 39 razgovora, 0.69 USD po razgovoru
+- BiH - Novi dizajn 16.12. - FB Messenger (BiH - Novi dizajn 16.12. - Dnevni): 24.25 USD, 35 razgovora, 0.69
+- BiH - Test kreative 21.12. - FB Messenger (BiH - Novi dizajn 16.12. - Dnevni): 2.56 USD, 2 razgovora, 1.28
+- BiH - Bestseleri - Messenger + IG (BiH - ABO Test - Dnevni): 0.00 USD, 0 razgovora, nema
+- BiH - Zima B (planine, more, pustinja, dina) - FB Messenger (BiH - Zima paket 3x100 (do 23.12.) - Lifetime): 0.00 USD, 2 razgovora, 0.00
 
-## RS jucer: 61.94 USD, 51 razgovora, 1.21 USD po razgovoru
-- RS - Novi dizajn 16.12. - Messenger + IG (RS - ABO Test - Dnevni): 26.28 USD, 33 razgovora, 0.80
-- RS - Paket 3x100 - Messenger + IG (RS - ABO Test - Dnevni): 24.35 USD, 12 razgovora, 2.03
-- RS - Paket 3x100 nove slike - Messenger + IG (RS - Paket 3x100 nove slike (13.12.)): 11.31 USD, 6 razgovora, 1.89
-- RS - Video muski - Messenger + IG (RS - ABO Test - Dnevni): 0.00 USD, 0 razgovora, nema
+## RS jucer: 94.60 USD, 127 razgovora, 0.74 USD po razgovoru
+- RS - Novi dizajn 16.12. - Messenger + IG (RS - ABO Test - Dnevni): 44.68 USD, 93 razgovora, 0.48
+- RS - Paket 3x100 - Messenger + IG (RS - ABO Test - Dnevni): 34.37 USD, 25 razgovora, 1.37
+- RS - Test kreative 21.12. - Messenger + IG (RS - Paket 3x100 nove slike (13.12.)): 15.55 USD, 9 razgovora, 1.73
+
+## RS danas do sada: 72.60 USD, 89 razgovora, 0.82 USD po razgovoru
+- RS - Novi dizajn 16.12. - Messenger + IG (RS - ABO Test - Dnevni): 34.08 USD, 69 razgovora, 0.49
+- RS - Paket 3x100 - Messenger + IG (RS - ABO Test - Dnevni): 24.49 USD, 17 razgovora, 1.44
+- RS - Test kreative 21.12. - Messenger + IG (RS - Paket 3x100 nove slike (13.12.)): 14.03 USD, 3 razgovora, 4.68
 - RS - Zima A (zima, poklon, koraci, usteda) - Messenger + IG (RS - Zima paket 3x100 (14. do 23.12.) - Lifetime): 0.00 USD, 0 razgovora, nema
-
-## RS danas do sada: 89.32 USD, 118 razgovora, 0.76 USD po razgovoru
-- RS - Novi dizajn 16.12. - Messenger + IG (RS - ABO Test - Dnevni): 42.21 USD, 84 razgovora, 0.50
-- RS - Paket 3x100 - Messenger + IG (RS - ABO Test - Dnevni): 32.70 USD, 25 razgovora, 1.31
-- RS - Paket 3x100 nove slike - Messenger + IG (RS - Paket 3x100 nove slike (13.12.)): 14.41 USD, 9 razgovora, 1.60
 
