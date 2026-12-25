@@ -1,10 +1,11 @@
 {
- "vrijeme": "2026-12-25T00:48+01:00",
- "period": "yesterday",
+ "vrijeme": "2026-12-25T16:13+01:00",
+ "period": "today",
  "token": "token ne istice",
  "oznake": [
-  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (jucer)",
-  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (jucer)",
+  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (danas do sada)",
+  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (danas do sada)",
+  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (danas do sada)",
   "BiH reklama BA B1 Ustedi 60 KM (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama BA B2 Samo 40 KM po parfemu (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama D05 - po parfemu (BiH - Novi dizajn 16): DISAPPROVED",
@@ -34,10 +35,11 @@
   "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
   "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
   "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
-  "RS RS - Zima B (planine, more, : aktivan, potrosnja 0 (jucer)",
-  "RS RS - Zima A (zima, poklon, k: aktivan, potrosnja 0 (jucer)",
-  "RS RS - 2+1 - Messenger + IG (A: aktivan, potrosnja 0 (jucer)",
-  "RS RS - Video muski - Messenger: aktivan, potrosnja 0 (jucer)",
+  "RS RS Test brendovi 22.12. Mess: aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - Zima B (planine, more, : aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - Zima A (zima, poklon, k: aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - 2+1 - Messenger + IG (A: aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - Video muski - Messenger: aktivan, potrosnja 0 (danas do sada)",
   "RS reklama RS B2 Samo 2.400 po parfemu (RS Test brendovi 22.): DISAPPROVED",
   "RS reklama RS B4 Luksuz (RS Test brendovi 22.): DISAPPROVED",
   "RS reklama D06 - praznici (RS - Novi dizajn 16.): DISAPPROVED",
@@ -51,8 +53,9 @@
   "RS reklama RS_ABO_paket_3x50 (RS - Paket 3x50): WITH_ISSUES"
  ],
  "akcija": [
-  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (jucer)",
-  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (jucer)",
+  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (danas do sada)",
+  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (danas do sada)",
+  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (danas do sada)",
   "BiH reklama BA B1 Ustedi 60 KM (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama BA B2 Samo 40 KM po parfemu (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama D05 - po parfemu (BiH - Novi dizajn 16): DISAPPROVED",
@@ -82,10 +85,11 @@
   "BiH reklama BiH_ABO_paket_3x100 (BiH - Paket 3x100): WITH_ISSUES",
   "BiH reklama BiH_09_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): DISAPPROVED",
   "BiH reklama BiH_07_paket_3x100_nova_poruka (BiH - Broad Pack 1 -): WITH_ISSUES",
-  "RS RS - Zima B (planine, more, : aktivan, potrosnja 0 (jucer)",
-  "RS RS - Zima A (zima, poklon, k: aktivan, potrosnja 0 (jucer)",
-  "RS RS - 2+1 - Messenger + IG (A: aktivan, potrosnja 0 (jucer)",
-  "RS RS - Video muski - Messenger: aktivan, potrosnja 0 (jucer)",
+  "RS RS Test brendovi 22.12. Mess: aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - Zima B (planine, more, : aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - Zima A (zima, poklon, k: aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - 2+1 - Messenger + IG (A: aktivan, potrosnja 0 (danas do sada)",
+  "RS RS - Video muski - Messenger: aktivan, potrosnja 0 (danas do sada)",
   "RS reklama RS B2 Samo 2.400 po parfemu (RS Test brendovi 22.): DISAPPROVED",
   "RS reklama RS B4 Luksuz (RS Test brendovi 22.): DISAPPROVED",
   "RS reklama D06 - praznici (RS - Novi dizajn 16.): DISAPPROVED",
@@ -103,44 +107,55 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "265792",
+    "amount_spent": "265868",
     "spend_cap": "0",
-    "balance": "4733"
+    "balance": "4800"
    },
    "novac": null,
    "ad_setovi": [
     {
+     "adset_id": "120251684463830035",
+     "ad_set": "BiH - Zima B (planine, more, pustinja, dina) - FB Messenger",
+     "kampanja": "BiH - Zima paket 3x100 (do 23.12.) - Lifetime",
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
+    },
+    {
      "adset_id": "120251721757550035",
      "ad_set": "BiH - Novi dizajn 16.12. - FB Messenger",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 21.86,
+     "potrosnja": 26.19,
      "razgovori": 25,
-     "frekvencija": 1.29012,
-     "cpm": 1.659077,
-     "ctr": 1.988464,
-     "cpc": 0.083435
+     "frekvencija": 1.230948,
+     "cpm": 1.494437,
+     "ctr": 1.523538,
+     "cpc": 0.09809
     },
     {
      "adset_id": "120251806098370035",
      "ad_set": "BA Test brendovi 22.12. Messenger",
      "kampanja": "BA Test brendovi 22.12.",
-     "potrosnja": 5.79,
-     "razgovori": 3,
-     "frekvencija": 1.181818,
-     "cpm": 2.474359,
-     "ctr": 1.324786,
-     "cpc": 0.186774
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
     },
     {
      "adset_id": "120251835481200035",
      "ad_set": "BiH - Varijante N1 24.12. - Messenger + IG",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 18.67,
-     "razgovori": 8,
-     "frekvencija": 1.457291,
-     "cpm": 2.149931,
-     "ctr": 1.093966,
-     "cpc": 0.196526
+     "potrosnja": 21.6,
+     "razgovori": 7,
+     "frekvencija": 1.467371,
+     "cpm": 2.508128,
+     "ctr": 1.277288,
+     "cpc": 0.196364
     }
    ],
    "aktivni": [
@@ -190,9 +205,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "285313",
+    "amount_spent": "285421",
     "spend_cap": "0",
-    "balance": "8707"
+    "balance": "6608"
    },
    "novac": null,
    "ad_setovi": [
@@ -200,12 +215,12 @@
      "adset_id": "120253260052760374",
      "ad_set": "RS - Paket 3x100 - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 27.34,
-     "razgovori": 9,
-     "frekvencija": 1.392659,
-     "cpm": 6.055371,
-     "ctr": 2.547065,
-     "cpc": 0.237739
+     "potrosnja": 12.33,
+     "razgovori": 6,
+     "frekvencija": 1.441456,
+     "cpm": 6.767289,
+     "ctr": 2.963776,
+     "cpc": 0.228333
     },
     {
      "adset_id": "120253307854160374",
@@ -222,34 +237,23 @@
      "adset_id": "120253346294590374",
      "ad_set": "RS - Novi dizajn 16.12. - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 34.17,
-     "razgovori": 53,
-     "frekvencija": 1.372331,
-     "cpm": 4.322034,
-     "ctr": 2.921832,
-     "cpc": 0.147922
-    },
-    {
-     "adset_id": "120253415098690374",
-     "ad_set": "RS Test brendovi 22.12. Messenger + IG",
-     "kampanja": "RS Test brendovi 22.12.",
-     "potrosnja": 0.19,
-     "razgovori": 0,
-     "frekvencija": 1.558824,
-     "cpm": 3.584906,
-     "ctr": 1.886792,
-     "cpc": 0.19
+     "potrosnja": 32.9,
+     "razgovori": 40,
+     "frekvencija": 1.353099,
+     "cpm": 3.114056,
+     "ctr": 2.224326,
+     "cpc": 0.14
     },
     {
      "adset_id": "120253436462630374",
      "ad_set": "RS - Varijante N1 24.12. - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 23.84,
-     "razgovori": 2,
-     "frekvencija": 1.464139,
-     "cpm": 5.144584,
-     "ctr": 2.028485,
-     "cpc": 0.253617
+     "potrosnja": 20.68,
+     "razgovori": 9,
+     "frekvencija": 1.514466,
+     "cpm": 7.18305,
+     "ctr": 2.049323,
+     "cpc": 0.350508
     }
    ],
    "aktivni": [
