@@ -1,11 +1,11 @@
 {
- "vrijeme": "2026-12-29T16:58+01:00",
- "period": "today",
+ "vrijeme": "2026-12-30T01:58+01:00",
+ "period": "yesterday",
  "token": "token ne istice",
  "oznake": [
-  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (danas do sada)",
+  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (jucer)",
   "BiH reklama BA B1 Ustedi 60 KM (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama BA B2 Samo 40 KM po parfemu (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama D05 - po parfemu (BiH - Novi dizajn 16): DISAPPROVED",
@@ -48,9 +48,9 @@
   "RS reklama RS_ABO_paket_3x50 (RS - Paket 3x50): WITH_ISSUES"
  ],
  "akcija": [
-  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (danas do sada)",
-  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (danas do sada)",
+  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (jucer)",
+  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (jucer)",
   "BiH reklama BA B1 Ustedi 60 KM (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama BA B2 Samo 40 KM po parfemu (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama D05 - po parfemu (BiH - Novi dizajn 16): DISAPPROVED",
@@ -97,9 +97,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "293474",
+    "amount_spent": "300092",
     "spend_cap": "0",
-    "balance": "3991"
+    "balance": "6713"
    },
    "novac": null,
    "ad_setovi": [
@@ -107,23 +107,23 @@
      "adset_id": "120251721757550035",
      "ad_set": "BiH - Novi dizajn 16.12. - FB Messenger",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 20.58,
-     "razgovori": 20,
-     "frekvencija": 1.142942,
-     "cpm": 1.332902,
-     "ctr": 1.612694,
-     "cpc": 0.082651
+     "potrosnja": 36.15,
+     "razgovori": 38,
+     "frekvencija": 1.191812,
+     "cpm": 1.293474,
+     "ctr": 1.602977,
+     "cpc": 0.080692
     },
     {
      "adset_id": "120251835481200035",
      "ad_set": "BiH - Varijante N1 24.12. - Messenger + IG",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 19.04,
-     "razgovori": 10,
-     "frekvencija": 1.165831,
-     "cpm": 1.742792,
-     "ctr": 1.382151,
-     "cpc": 0.126093
+     "potrosnja": 30.03,
+     "razgovori": 20,
+     "frekvencija": 1.193784,
+     "cpm": 1.76876,
+     "ctr": 1.443044,
+     "cpc": 0.122571
     }
    ],
    "aktivni": [
