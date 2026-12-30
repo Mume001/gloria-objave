@@ -1,11 +1,8 @@
 {
- "vrijeme": "2026-12-30T01:58+01:00",
- "period": "yesterday",
+ "vrijeme": "2026-12-30T16:35+01:00",
+ "period": "today",
  "token": "token ne istice",
  "oznake": [
-  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (jucer)",
-  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (jucer)",
-  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (jucer)",
   "BiH reklama BA B1 Ustedi 60 KM (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama BA B2 Samo 40 KM po parfemu (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama D05 - po parfemu (BiH - Novi dizajn 16): DISAPPROVED",
@@ -48,9 +45,6 @@
   "RS reklama RS_ABO_paket_3x50 (RS - Paket 3x50): WITH_ISSUES"
  ],
  "akcija": [
-  "BiH BA Test brendovi 22.12. Mess: aktivan, potrosnja 0 (jucer)",
-  "BiH BiH - Zima B (planine, more,: aktivan, potrosnja 0 (jucer)",
-  "BiH BiH - Zima A (zima, poklon, : aktivan, potrosnja 0 (jucer)",
   "BiH reklama BA B1 Ustedi 60 KM (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama BA B2 Samo 40 KM po parfemu (BA Test brendovi 22.): DISAPPROVED",
   "BiH reklama D05 - po parfemu (BiH - Novi dizajn 16): DISAPPROVED",
@@ -97,9 +91,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "300092",
+    "amount_spent": "300221",
     "spend_cap": "0",
-    "balance": "6713"
+    "balance": "1901"
    },
    "novac": null,
    "ad_setovi": [
@@ -107,67 +101,26 @@
      "adset_id": "120251721757550035",
      "ad_set": "BiH - Novi dizajn 16.12. - FB Messenger",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 36.15,
-     "razgovori": 38,
-     "frekvencija": 1.191812,
-     "cpm": 1.293474,
-     "ctr": 1.602977,
-     "cpc": 0.080692
+     "potrosnja": 10.29,
+     "razgovori": 20,
+     "frekvencija": 1.12528,
+     "cpm": 1.707317,
+     "ctr": 2.090592,
+     "cpc": 0.081667
     },
     {
      "adset_id": "120251835481200035",
      "ad_set": "BiH - Varijante N1 24.12. - Messenger + IG",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 30.03,
-     "razgovori": 20,
-     "frekvencija": 1.193784,
-     "cpm": 1.76876,
-     "ctr": 1.443044,
-     "cpc": 0.122571
+     "potrosnja": 7.78,
+     "razgovori": 8,
+     "frekvencija": 1.104351,
+     "cpm": 2.712692,
+     "ctr": 1.53417,
+     "cpc": 0.176818
     }
    ],
-   "aktivni": [
-    {
-     "id": "120251835481200035",
-     "ime": "BiH - Varijante N1 24.12. - Messenger + IG",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "3000",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120251806098370035",
-     "ime": "BA Test brendovi 22.12. Messenger",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": null,
-     "ukupni_budzet": null
-    },
-    {
-     "id": "120251721757550035",
-     "ime": "BiH - Novi dizajn 16.12. - FB Messenger",
-     "kraj": null,
-     "kampanja_kraj": null,
-     "dnevni_budzet": "3600",
-     "ukupni_budzet": "0"
-    },
-    {
-     "id": "120251684463830035",
-     "ime": "BiH - Zima B (planine, more, pustinja, dina) - FB Messenger",
-     "kraj": "2026-12-23T23:59:00+0100",
-     "kampanja_kraj": "2026-12-23T23:59:00+0100",
-     "dnevni_budzet": null,
-     "ukupni_budzet": null
-    },
-    {
-     "id": "120251684463790035",
-     "ime": "BiH - Zima A (zima, poklon, koraci, snijeg, usteda) - FB Messenger",
-     "kraj": "2026-12-23T23:59:00+0100",
-     "kampanja_kraj": "2026-12-23T23:59:00+0100",
-     "dnevni_budzet": null,
-     "ukupni_budzet": null
-    }
-   ]
+   "aktivni": []
   },
   "RS": {
    "racun": {
@@ -179,17 +132,6 @@
    },
    "novac": null,
    "ad_setovi": [
-    {
-     "adset_id": "120253260052760374",
-     "ad_set": "RS - Paket 3x100 - Messenger + IG",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 0.0,
-     "razgovori": 0,
-     "frekvencija": 0.0,
-     "cpm": 0.0,
-     "ctr": 0.0,
-     "cpc": 0.0
-    },
     {
      "adset_id": "120253346294590374",
      "ad_set": "RS - Novi dizajn 16.12. - Messenger + IG",
