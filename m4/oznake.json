@@ -1,6 +1,6 @@
 {
- "vrijeme": "2026-12-31T01:40+01:00",
- "period": "yesterday",
+ "vrijeme": "2026-12-31T16:46+01:00",
+ "period": "today",
  "token": "token ne istice",
  "oznake": [
   "BiH reklama BA B1 Ustedi 60 KM (BA Test brendovi 22.): DISAPPROVED",
@@ -91,9 +91,9 @@
    "racun": {
     "account_status": 1,
     "currency": "USD",
-    "amount_spent": "302135",
+    "amount_spent": "302140",
     "spend_cap": "0",
-    "balance": "2009"
+    "balance": "3"
    },
    "novac": null,
    "ad_setovi": [
@@ -101,23 +101,23 @@
      "adset_id": "120251721757550035",
      "ad_set": "BiH - Novi dizajn 16.12. - FB Messenger",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 10.85,
-     "razgovori": 20,
-     "frekvencija": 1.120674,
-     "cpm": 1.718131,
-     "ctr": 2.058591,
-     "cpc": 0.083462
+     "potrosnja": 0.0,
+     "razgovori": 2,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
     },
     {
      "adset_id": "120251835481200035",
      "ad_set": "BiH - Varijante N1 24.12. - Messenger + IG",
      "kampanja": "BiH - Novi dizajn 16.12. - Dnevni",
-     "potrosnja": 8.23,
-     "razgovori": 8,
-     "frekvencija": 1.090414,
-     "cpm": 2.740593,
-     "ctr": 1.565102,
-     "cpc": 0.175106
+     "potrosnja": 0.0,
+     "razgovori": 0,
+     "frekvencija": 0.0,
+     "cpm": 0.0,
+     "ctr": 0.0,
+     "cpc": 0.0
     }
    ],
    "aktivni": []
@@ -146,17 +146,6 @@
     {
      "adset_id": "120253346294590374",
      "ad_set": "RS - Novi dizajn 16.12. - Messenger + IG",
-     "kampanja": "RS - ABO Test - Dnevni",
-     "potrosnja": 0.0,
-     "razgovori": 0,
-     "frekvencija": 0.0,
-     "cpm": 0.0,
-     "ctr": 0.0,
-     "cpc": 0.0
-    },
-    {
-     "adset_id": "120253436462630374",
-     "ad_set": "RS - Varijante N1 24.12. - Messenger + IG",
      "kampanja": "RS - ABO Test - Dnevni",
      "potrosnja": 0.0,
      "razgovori": 0,
